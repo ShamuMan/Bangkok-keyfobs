@@ -294,7 +294,7 @@
   .polaroid img,
   .polaroid video {
     width: 100%;
-    height: 250px;
+    height: 255px;
     object-fit: cover;
     border-radius: 4px;
     background: #F4EFE6;
@@ -314,7 +314,7 @@
     line-height: 1.25;
   }
 
-  /* Blueprint Buttons (with privacy note) */
+  /* Blueprint Cards */
   .spec-links {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -361,17 +361,6 @@
     box-shadow: 0 2px 0 #13615F;
   }
 
-  /* Alert Banner for Safari HEIC note */
-  .media-tip {
-    background: #F0F8FF;
-    border-left: 4px solid var(--teal);
-    padding: 10px 14px;
-    border-radius: 8px;
-    font-size: 0.86rem;
-    color: #24475E;
-    margin-top: 16px;
-  }
-
   /* Work in Progress Card */
   .wip-box {
     background: linear-gradient(135deg, #FFF5E4, #FDE8E4);
@@ -397,6 +386,15 @@
     margin-top: 20px;
   }
 </style>
+<script>
+  function smartImgFallback(img, candidates) {
+    const step = parseInt(img.dataset.step || '0', 10);
+    if (step < candidates.length) {
+      img.dataset.step = step + 1;
+      img.src = encodeURI(candidates[step]);
+    }
+  }
+</script>
 </head>
 <body>
 
@@ -459,7 +457,7 @@
     <div class="spec-links">
       <div class="spec-card">
         <h3>📐 Woodshop Spec Sheet</h3>
-        <p>Dimensions, laser-burn depths &amp; slot sanding notes in English &amp; Thai.</p>
+        <p>Exact dimensions, laser-burn depths &amp; slot sanding notes in English &amp; Thai.</p>
         <a class="btn" href="Geminispec%20for%20woodshop.pdf.pdf" target="_blank">View Woodshop Spec (PDF)</a>
       </div>
       <div class="spec-card">
@@ -478,11 +476,11 @@
 
     <div class="polaroid-grid">
       <div class="polaroid">
-        <img src="Dana%20ready%20for%20trip%20to%20BangPho.HEIC" alt="Dana ready for the MRT trip to Bang Pho">
+        <img src="Dana%20ready%20for%20trip%20to%20BangPho.jpeg" onerror="smartImgFallback(this, ['Dana ready for trip to BangPho.jpg'])" alt="Dana ready for the MRT trip to Bang Pho">
         <div class="caption">Dana ready for our BTS + MRT mission to Bang Pho!</div>
       </div>
       <div class="polaroid">
-        <img src="The%20subway%20rout%20to%20Bang%20Pho.HEIC" alt="Bangkok MRT subway route map">
+        <img src="The%20subway%20rout%20to%20Bang%20Pho.jpeg" onerror="smartImgFallback(this, ['The subway rout to Bang Pho.jpg'])" alt="Bangkok MRT subway route map">
         <div class="caption">Following the MRT Blue Line across town</div>
       </div>
       <div class="polaroid">
@@ -493,12 +491,16 @@
         <div class="caption">Hopping aboard the Bangkok MRT train</div>
       </div>
       <div class="polaroid">
-        <img src="Bang%20Pho%20Subway%20stop.HEIC" alt="Arriving at Bang Pho MRT station">
+        <img src="Bang%20Pho%20Subway%20stop.jpeg" onerror="smartImgFallback(this, ['Bang Pho Subway stop.jpg'])" alt="Arriving at Bang Pho MRT station">
         <div class="caption">Arrived at Bang Pho Station!</div>
       </div>
       <div class="polaroid">
-        <img src="Entrance%20to%20BangPho%20wood%20working%20district.HEIC" alt="Temple archway entrance to Bang Pho woodworking district" onerror="this.src='IMG_6642.HEIC'">
+        <img src="Entrance%20to%20BangPho%20wood%20working%20district.jpeg" onerror="smartImgFallback(this, ['Entrance to BangPho woodworking district.jpeg', 'Entrance to Bang Pho wood working district.jpeg', 'IMG_6642.jpeg'])" alt="Temple archway entrance to Bang Pho woodworking district">
         <div class="caption">Stepping into Bangkok's famous Wood Street</div>
+      </div>
+      <div class="polaroid">
+        <img src="IMG_6642.jpeg" onerror="smartImgFallback(this, ['IMG_6642.jpg'])" alt="Entrance street view of Bang Pho woodworking district">
+        <div class="caption">Welcome to Bang Pho Wood Street!</div>
       </div>
       <div class="polaroid">
         <video controls playsinline preload="metadata">
@@ -508,11 +510,11 @@
         <div class="caption">Stacks of lumber &amp; carved doors along Bang Pho</div>
       </div>
       <div class="polaroid">
-        <img src="Shop%20that%20did%20wood%20key%20fob.HEIC" alt="Inside the Bang Pho woodshop">
+        <img src="Shop%20that%20did%20wood%20key%20fob.jpeg" onerror="smartImgFallback(this, ['IMG_6646.jpeg', 'IMG_6646 2.jpeg'])" alt="Inside the Bang Pho woodshop">
         <div class="caption">Inside the workshop that brought our fobs to life</div>
       </div>
       <div class="polaroid">
-        <img src="Shy%20woodShop%20owner.jpg" alt="Shy woodshop owner working in the shop">
+        <img src="Shy%20woodShop%20owner.jpg" onerror="smartImgFallback(this, ['Shy woodShop owner.jpeg'])" alt="Shy woodshop owner working in the shop">
         <div class="caption">Our shy woodshop craftsman hard at work!</div>
       </div>
     </div>
@@ -522,15 +524,15 @@
 
     <div class="polaroid-grid">
       <div class="polaroid">
-        <img src="LINE%20shop%20early%20communication%20.PNG" alt="Early LINE messages with the woodshop">
+        <img src="LINE%20shop%20early%20communication%20.PNG" onerror="smartImgFallback(this, ['LINE shop early communication.PNG'])" alt="Early LINE messages with the woodshop">
         <div class="caption">Kicking things off &amp; sharing our specs on LINE</div>
       </div>
       <div class="polaroid">
-        <img src="LINE%20SHOP%20SENDING%20ENGRAVING%20LAYOUT.PNG" alt="LINE message showing engraving layout proof">
+        <img src="LINE%20SHOP%20SENDING%20ENGRAVING%20LAYOUT.PNG" onerror="smartImgFallback(this, ['LINE SHOP SENDING ENGRAVING LAYOUT.png'])" alt="LINE message showing engraving layout proof">
         <div class="caption">The shop sends back the engraving layout proof</div>
       </div>
       <div class="polaroid">
-        <img src="LINE%20discussing%20first%20proof.PNG" alt="First finished teak prototype photo on LINE">
+        <img src="LINE%20discussing%20first%20proof.PNG" onerror="smartImgFallback(this, ['LINE discussing first proof.png'])" alt="First finished teak prototype photo on LINE">
         <div class="caption">First real teak prototype off the machine—approved!</div>
       </div>
       <div class="polaroid">
@@ -540,10 +542,6 @@
         </video>
         <div class="caption">Heading back home on the MRT with 22 engraved fobs!</div>
       </div>
-    </div>
-
-    <div class="media-tip">
-      <strong>📱 Viewing Tip:</strong> Photos taken in Apple's <code>.HEIC</code> format display natively in Safari on iPhone, iPad, and Mac. If any friend opens this page on a Windows PC or Android phone, let us know and we can convert them to universal <code>.JPG</code> files!
     </div>
   </section>
 
@@ -555,11 +553,11 @@
 
     <div class="polaroid-grid">
       <div class="polaroid">
-        <img src="Isupplies%20ready%20to%20assemble.HEIC" alt="Engraved teak fobs, split rings, and Pigeon Brand Thai cord">
+        <img src="Isupplies%20ready%20to%20assemble.jpeg" onerror="smartImgFallback(this, ['IMG_6803.jpeg'])" alt="Engraved teak fobs, split rings, and Pigeon Brand Thai cord">
         <div class="caption">The Chinatown haul: split rings, Thai cord &amp; engraved teak!</div>
       </div>
       <div class="polaroid">
-        <img src="IMG_6804.HEIC" alt="Close up of engraved teak key fob and hardware kit">
+        <img src="IMG_6804.jpeg" onerror="smartImgFallback(this, ['IMG_6804.jpg'])" alt="Close up of engraved teak key fob and hardware kit">
         <div class="caption">Test-fitting the hardware &amp; cord before knotting</div>
       </div>
     </div>
