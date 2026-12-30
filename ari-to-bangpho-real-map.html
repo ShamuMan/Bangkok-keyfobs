@@ -65,7 +65,7 @@
 
   #realMap {
     width: 100%;
-    height: 410px;
+    height: 420px;
     border-radius: 16px;
     border: 2px solid #EFE4CE;
     background: #EDE8DC;
@@ -108,7 +108,7 @@
     border: 2px solid #F4B942;
     box-shadow: 0 6px 18px rgba(0,0,0,0.28);
     width: max-content;
-    max-width: 235px;
+    max-width: 245px;
     text-align: center;
     pointer-events: none;
     opacity: 0;
@@ -148,7 +148,7 @@
   }
 
   .stop-badge {
-    background: rgba(255, 255, 255, 0.94);
+    background: rgba(255, 255, 255, 0.95);
     color: #1E2D3D;
     border: 1.5px solid #1E2D3D;
     font-family: 'Fredoka', sans-serif;
@@ -162,20 +162,21 @@
   .leg-pills {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
-    gap: 6px;
+    gap: 5px;
     margin-top: 12px;
   }
 
   .leg-pill {
     background: #F5EFE4;
     border-radius: 10px;
-    padding: 8px 4px;
+    padding: 8px 3px;
     text-align: center;
-    font-size: 0.72rem;
+    font-size: 0.69rem;
     font-weight: 700;
     color: #7A6E62;
     border: 2px solid transparent;
     cursor: pointer;
+    line-height: 1.2;
     -webkit-tap-highlight-color: transparent;
   }
 
@@ -208,7 +209,7 @@
     <button type="button" class="leg-pill" data-leg="1"><span>🚆</span>2. BTS Train</button>
     <button type="button" class="leg-pill" data-leg="2"><span>🚶</span>3. Transfer</button>
     <button type="button" class="leg-pill" data-leg="3"><span>🚇</span>4. MRT Subway</button>
-    <button type="button" class="leg-pill" data-leg="4"><span>🪵</span>5. Woodshop</button>
+    <button type="button" class="leg-pill" data-leg="4"><span>🚶</span>5. Walk to Woodshop</button>
   </div>
 </div>
 
@@ -234,7 +235,7 @@
       popupSub: "Leaving The Aree Condo → BTS Ari",
       color: "#F6AD55",
       dash: "6, 6",
-      duration: 2200,
+      duration: 3800,
       coords: [stops.areeCondo, [13.7801, 100.5443], stops.btsAri]
     },
     {
@@ -243,7 +244,7 @@
       popupSub: "Riding elevated north to Mo Chit",
       color: "#38A169",
       dash: null,
-      duration: 3200,
+      duration: 4400,
       coords: [stops.btsAri, stops.btsSaphanKhrai, stops.btsMoChit]
     },
     {
@@ -252,7 +253,7 @@
       popupSub: "Walking down stairs to MRT subway",
       color: "#718096",
       dash: "5, 5",
-      duration: 1800,
+      duration: 2800,
       coords: [stops.btsMoChit, stops.mrtChatuchak]
     },
     {
@@ -261,16 +262,16 @@
       popupSub: "Underground to Bang Pho (BL09)",
       color: "#3182CE",
       dash: null,
-      duration: 3800,
+      duration: 5000,
       coords: [stops.mrtChatuchak, stops.mrtKamphaeng, stops.mrtBangSue, stops.mrtTaoPoon, stops.mrtBangPho]
     },
     {
       icon: "🚶",
-      popupTitle: "5. Bang Pho Wood Street",
-      popupSub: "Strolling up to Baanincome Woodshop!",
+      popupTitle: "5. Walk to Woodshop",
+      popupSub: "Strolling Wood Street to Baanincome!",
       color: "#E85D4A",
       dash: "6, 6",
-      duration: 2400,
+      duration: 3800,
       coords: [stops.mrtBangPho, stops.woodStreetTurn, stops.baanincome]
     }
   ];
@@ -283,13 +284,14 @@
     stops.baanincome
   ];
 
-  // Lock camera to show the entire route at once so it's effortless to follow
   const map = L.map('realMap', { zoomControl: true });
   map.fitBounds(allRoutePoints, { padding: [55, 45] });
 
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    attribution: '&copy; OpenStreetMap contributors',
-    maxZoom: 19
+  // High-resolution Retina (@2x) English street map tiles from Esri World Street Map (100% free & keyless)
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+    attribution: 'Tiles &copy; Esri &mdash; Source: Esri, HERE, Garmin, OpenStreetMap contributors',
+    maxZoom: 19,
+    detectRetina: true
   }).addTo(map);
 
   // Draw full route lines on the real streets
@@ -297,12 +299,12 @@
     L.polyline(leg.coords, {
       color: leg.color,
       weight: 5,
-      opacity: 0.88,
+      opacity: 0.9,
       dashArray: leg.dash
     }).addTo(map);
   });
 
-  // Clean fixed labels for start & finish so the map stays uncluttered
+  // Clean fixed labels for start, transfer & finish
   const keyStops = [
     { pos: stops.areeCondo, label: "🏠 The Aree Condo", dir: "bottom", offset: [0, 8] },
     { pos: stops.btsMoChit, label: "🔄 Mo Chit / Chatuchak", dir: "right", offset: [8, 0] },
@@ -380,7 +382,7 @@
     const startPt = leg.coords[0];
     travelerMarker.setLatLng(startPt);
 
-    // Pause briefly at the change point with a crisp pop-up callout bubble
+    // Pause at each change point so the speech bubble is easy to read
     travelerMarker.setIcon(createTravelerIcon(leg.icon, leg.popupTitle, leg.popupSub, true));
 
     pauseTimeout = setTimeout(() => {
@@ -399,7 +401,7 @@
       }
 
       animTimer = requestAnimationFrame(tick);
-    }, 1150);
+    }, 1500);
   }
 
   function startJourney(fromIndex = 0) {
