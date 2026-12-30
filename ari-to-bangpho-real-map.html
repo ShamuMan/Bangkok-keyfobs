@@ -63,66 +63,100 @@
     box-shadow: 0 1px 0 #B33B2B;
   }
 
-  .live-banner {
-    background: #FFF6E0;
-    border: 2px dashed #E2A93B;
-    border-radius: 14px;
-    padding: 11px 14px;
-    margin-bottom: 12px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    min-height: 64px;
-  }
-
-  .live-emoji {
-    font-size: 1.95rem;
-    line-height: 1;
-    flex-shrink: 0;
-  }
-
-  .live-text .leg-title {
-    font-family: 'Fredoka', sans-serif;
-    font-size: 1.02rem;
-    color: #6E3D1A;
-  }
-
-  .live-text .leg-desc {
-    font-size: 0.87rem;
-    color: #4A3E33;
-  }
-
   #realMap {
     width: 100%;
-    height: 360px;
+    height: 410px;
     border-radius: 16px;
     border: 2px solid #EFE4CE;
     background: #EDE8DC;
     z-index: 1;
   }
 
-  .traveler-pin {
-    width: 42px;
-    height: 42px;
-    background: #FFFFFF;
-    border: 3px solid #E85D4A;
-    border-radius: 50%;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.28);
+  /* Custom Leaflet Traveler Marker with Floating Speech Bubble */
+  .traveler-wrap {
+    position: relative;
+    width: 44px;
+    height: 44px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 22px;
+  }
+
+  .traveler-pin {
+    width: 44px;
+    height: 44px;
+    background: #FFFFFF;
+    border: 3.5px solid #E85D4A;
+    border-radius: 50%;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.32);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+    z-index: 2;
+  }
+
+  .callout-bubble {
+    position: absolute;
+    bottom: 52px;
+    left: 50%;
+    transform: translateX(-50%) scale(0.92);
+    background: #1E2D3D;
+    color: #FFFFFF;
+    padding: 8px 12px;
+    border-radius: 12px;
+    border: 2px solid #F4B942;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.28);
+    width: max-content;
+    max-width: 235px;
+    text-align: center;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    z-index: 10;
+  }
+
+  .callout-bubble.show {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+
+  .callout-bubble::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -7px;
+    border-width: 7px;
+    border-style: solid;
+    border-color: #1E2D3D transparent transparent transparent;
+  }
+
+  .callout-title {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 0.86rem;
+    color: #F4B942;
+    line-height: 1.2;
+    margin-bottom: 2px;
+  }
+
+  .callout-sub {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.75rem;
+    color: #F7FAFC;
+    line-height: 1.25;
   }
 
   .stop-badge {
-    background: #1E2D3D;
-    color: #fff;
+    background: rgba(255, 255, 255, 0.94);
+    color: #1E2D3D;
+    border: 1.5px solid #1E2D3D;
     font-family: 'Fredoka', sans-serif;
-    font-size: 11px;
-    padding: 3px 8px;
+    font-size: 10.5px;
+    padding: 2px 7px;
     border-radius: 999px;
     white-space: nowrap;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.16);
   }
 
   .leg-pills {
@@ -163,16 +197,8 @@
 
 <div class="map-card">
   <div class="map-header">
-    <h2>🗺️ Real Bangkok Street Route: Ari → Bang Pho</h2>
+    <h2>🗺️ Ari Condo → Bang Pho Wood Street</h2>
     <button type="button" class="replay-btn" id="replayBtn">↻ Replay Trip</button>
-  </div>
-
-  <div class="live-banner">
-    <div class="live-emoji" id="bannerEmoji">🛺</div>
-    <div class="live-text">
-      <div class="leg-title" id="bannerTitle">Leg 1: Tuk-Tuk to BTS Ari</div>
-      <div class="leg-desc" id="bannerDesc">Hopping in the condo tuk-tuk from The Aree Condo to BTS Ari Station...</div>
-    </div>
   </div>
 
   <div id="realMap"></div>
@@ -204,79 +230,83 @@
   const legs = [
     {
       icon: "🛺",
-      title: "Leg 1: Tuk-Tuk to BTS Ari",
-      desc: "Taking the condo tuk-tuk from The Aree Condo (Ari Soi 4) out to BTS Ari Station.",
+      popupTitle: "1. Condo Tuk-Tuk",
+      popupSub: "Leaving The Aree Condo → BTS Ari",
       color: "#F6AD55",
       dash: "6, 6",
       duration: 2200,
-      zoom: 16,
       coords: [stops.areeCondo, [13.7801, 100.5443], stops.btsAri]
     },
     {
       icon: "🚆",
-      title: "Leg 2: BTS Skytrain North to Mo Chit",
-      desc: "Riding elevated above Phahonyothin Road on the BTS Light Green Line to Mo Chit.",
+      popupTitle: "2. Hopping on BTS Skytrain",
+      popupSub: "Riding elevated north to Mo Chit",
       color: "#38A169",
       dash: null,
       duration: 3200,
-      zoom: 14,
       coords: [stops.btsAri, stops.btsSaphanKhrai, stops.btsMoChit]
     },
     {
       icon: "🚶",
-      title: "Leg 3: Walk Down to MRT Subway",
-      desc: "Walking down the Skytrain stairs to connect to MRT Chatuchak Park Station.",
+      popupTitle: "3. Transfer at Mo Chit",
+      popupSub: "Walking down stairs to MRT subway",
       color: "#718096",
       dash: "5, 5",
       duration: 1800,
-      zoom: 16,
       coords: [stops.btsMoChit, stops.mrtChatuchak]
     },
     {
       icon: "🚇",
-      title: "Leg 4: MRT Blue Line Subway to Bang Pho",
-      desc: "Riding underground through Kamphaeng Phet, Bang Sue & Tao Poon to Bang Pho (BL09).",
+      popupTitle: "4. MRT Blue Line Subway",
+      popupSub: "Underground to Bang Pho (BL09)",
       color: "#3182CE",
       dash: null,
       duration: 3800,
-      zoom: 14,
       coords: [stops.mrtChatuchak, stops.mrtKamphaeng, stops.mrtBangSue, stops.mrtTaoPoon, stops.mrtBangPho]
     },
     {
       icon: "🚶",
-      title: "Leg 5: Stroll Wood Street to Baanincome",
-      desc: "Walking north up Pracha Rat Sai 1 (Bang Pho Wood Street) right into Baanincome Woodshop!",
+      popupTitle: "5. Bang Pho Wood Street",
+      popupSub: "Strolling up to Baanincome Woodshop!",
       color: "#E85D4A",
       dash: "6, 6",
       duration: 2400,
-      zoom: 16,
       coords: [stops.mrtBangPho, stops.woodStreetTurn, stops.baanincome]
     }
   ];
 
-  const map = L.map('realMap', { zoomControl: true }).setView([13.795, 100.538], 13);
+  const allRoutePoints = [
+    stops.areeCondo,
+    stops.btsAri,
+    stops.btsMoChit,
+    stops.mrtBangPho,
+    stops.baanincome
+  ];
 
-  // 100% Free, keyless OpenStreetMap tiles (never requires an API key)
+  // Lock camera to show the entire route at once so it's effortless to follow
+  const map = L.map('realMap', { zoomControl: true });
+  map.fitBounds(allRoutePoints, { padding: [55, 45] });
+
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     attribution: '&copy; OpenStreetMap contributors',
     maxZoom: 19
   }).addTo(map);
 
+  // Draw full route lines on the real streets
   legs.forEach(leg => {
     L.polyline(leg.coords, {
       color: leg.color,
       weight: 5,
-      opacity: 0.9,
+      opacity: 0.88,
       dashArray: leg.dash
     }).addTo(map);
   });
 
+  // Clean fixed labels for start & finish so the map stays uncluttered
   const keyStops = [
-    { pos: stops.areeCondo, label: "🏠 The Aree Condo" },
-    { pos: stops.btsAri, label: "🚆 BTS Ari" },
-    { pos: stops.btsMoChit, label: "🔄 Mo Chit / Chatuchak" },
-    { pos: stops.mrtBangPho, label: "🚇 MRT Bang Pho" },
-    { pos: stops.baanincome, label: "🪵 Baanincome Woodshop" }
+    { pos: stops.areeCondo, label: "🏠 The Aree Condo", dir: "bottom", offset: [0, 8] },
+    { pos: stops.btsMoChit, label: "🔄 Mo Chit / Chatuchak", dir: "right", offset: [8, 0] },
+    { pos: stops.baanincome, label: "🪵 Baanincome Woodshop", dir: "top", offset: [0, -8] }
   ];
 
   keyStops.forEach(s => {
@@ -288,36 +318,39 @@
       fillOpacity: 1
     }).addTo(map).bindTooltip(s.label, {
       permanent: true,
-      direction: "top",
-      offset: [0, -6],
+      direction: s.dir,
+      offset: s.offset,
       className: "stop-badge"
     });
   });
 
-  function createTravelerIcon(emoji) {
+  // Animated traveler marker with attached speech bubble
+  function createTravelerIcon(emoji, title, sub, showBubble) {
     return L.divIcon({
       className: "",
-      html: `<div class="traveler-pin">${emoji}</div>`,
-      iconSize: [42, 42],
-      iconAnchor: [21, 21]
+      html: `
+        <div class="traveler-wrap">
+          <div class="callout-bubble ${showBubble ? 'show' : ''}">
+            <div class="callout-title">${title}</div>
+            <div class="callout-sub">${sub}</div>
+          </div>
+          <div class="traveler-pin">${emoji}</div>
+        </div>
+      `,
+      iconSize: [44, 44],
+      iconAnchor: [22, 22]
     });
   }
 
   const travelerMarker = L.marker(stops.areeCondo, {
-    icon: createTravelerIcon("🛺"),
+    icon: createTravelerIcon("🛺", legs[0].popupTitle, legs[0].popupSub, true),
     zIndexOffset: 1000
   }).addTo(map);
 
   let animTimer = null;
-  let nextLegTimeout = null;
+  let pauseTimeout = null;
 
-  function updateUI(legIndex) {
-    const leg = legs[legIndex];
-    document.getElementById('bannerEmoji').textContent = leg.icon;
-    document.getElementById('bannerTitle').textContent = leg.title;
-    document.getElementById('bannerDesc').textContent = leg.desc;
-    travelerMarker.setIcon(createTravelerIcon(leg.icon));
-
+  function highlightPill(legIndex) {
     document.querySelectorAll('.leg-pill').forEach((btn, idx) => {
       btn.classList.toggle('active', idx === legIndex);
     });
@@ -326,49 +359,53 @@
   function interpolateCoords(coords, t) {
     const segs = coords.length - 1;
     const scaled = t * segs;
-    const i = Math.min(Math.floor(scaled), segs - 1);
+    const idx = Math.min(Math.floor(scaled), segs - 1);
     const localT = scaled - idx;
-    const lat = coords[i][0] + (coords[i + 1][0] - coords[i][0]) * localT;
-    const lng = coords[i][1] + (coords[i + 1][1] - coords[i][1]) * localT;
+    const lat = coords[idx][0] + (coords[idx + 1][0] - coords[idx][0]) * localT;
+    const lng = coords[idx][1] + (coords[idx + 1][1] - coords[idx][1]) * localT;
     return [lat, lng];
   }
 
   function runLeg(legIndex) {
     if (legIndex >= legs.length) {
-      document.getElementById('bannerEmoji').textContent = "🪵";
-      document.getElementById('bannerTitle').textContent = "Arrived at Baanincome Woodshop!";
-      document.getElementById('bannerDesc').textContent = "Pracha Rat Sai 1 Soi 24 • Specs handed off for our 22 Thai teak fobs!";
-      travelerMarker.setIcon(createTravelerIcon("🪵"));
-      map.flyTo(stops.baanincome, 16, { duration: 1.0 });
+      travelerMarker.setLatLng(stops.baanincome);
+      travelerMarker.setIcon(
+        createTravelerIcon("🪵", "Arrived at Baanincome!", "Specs handed off for 22 teak keychains!", true)
+      );
       return;
     }
 
-    updateUI(legIndex);
+    highlightPill(legIndex);
     const leg = legs[legIndex];
     const startPt = leg.coords[0];
     travelerMarker.setLatLng(startPt);
-    map.flyTo(startPt, leg.zoom, { duration: 0.8 });
 
-    const startTime = performance.now();
+    // Pause briefly at the change point with a crisp pop-up callout bubble
+    travelerMarker.setIcon(createTravelerIcon(leg.icon, leg.popupTitle, leg.popupSub, true));
 
-    function tick(now) {
-      const progress = Math.min((now - startTime) / leg.duration, 1);
-      const pos = interpolateCoords(leg.coords, progress);
-      travelerMarker.setLatLng(pos);
+    pauseTimeout = setTimeout(() => {
+      const startTime = performance.now();
 
-      if (progress < 1) {
-        animTimer = requestAnimationFrame(tick);
-      } else {
-        nextLegTimeout = setTimeout(() => runLeg(legIndex + 1), 650);
+      function tick(now) {
+        const progress = Math.min((now - startTime) / leg.duration, 1);
+        const pos = interpolateCoords(leg.coords, progress);
+        travelerMarker.setLatLng(pos);
+
+        if (progress < 1) {
+          animTimer = requestAnimationFrame(tick);
+        } else {
+          runLeg(legIndex + 1);
+        }
       }
-    }
 
-    animTimer = requestAnimationFrame(tick);
+      animTimer = requestAnimationFrame(tick);
+    }, 1150);
   }
 
   function startJourney(fromIndex = 0) {
     if (animTimer) cancelAnimationFrame(animTimer);
-    if (nextLegTimeout) clearTimeout(nextLegTimeout);
+    if (pauseTimeout) clearTimeout(pauseTimeout);
+    map.fitBounds(allRoutePoints, { padding: [55, 45] });
     runLeg(fromIndex);
   }
 
@@ -381,7 +418,7 @@
     });
   });
 
-  setTimeout(() => startJourney(0), 600);
+  setTimeout(() => startJourney(0), 500);
 </script>
 
 </body>
