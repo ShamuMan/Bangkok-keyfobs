@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ari to Bang Pho Real Map Animation</title>
+<title>Ari to Bang Pho Real Street Map Route</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap');
 
@@ -14,7 +15,7 @@
     background: #FFF9EE;
     font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
     color: #2A241E;
-    padding: 16px 12px 36px;
+    padding: 18px 14px 40px;
     display: flex;
     justify-content: center;
   }
@@ -33,13 +34,14 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
     gap: 10px;
     margin-bottom: 12px;
   }
 
   .map-header h2 {
     font-family: 'Fredoka', sans-serif;
-    font-size: 1.25rem;
+    font-size: 1.32rem;
     color: #1E2D3D;
   }
 
@@ -48,42 +50,46 @@
     color: #fff;
     border: none;
     border-radius: 999px;
-    padding: 8px 16px;
+    padding: 9px 16px;
     font-family: 'Fredoka', sans-serif;
     font-size: 0.9rem;
     cursor: pointer;
     box-shadow: 0 3px 0 #B33B2B;
-    flex-shrink: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .replay-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #B33B2B;
   }
 
   .live-banner {
     background: #FFF6E0;
     border: 2px dashed #E2A93B;
     border-radius: 14px;
-    padding: 10px 14px;
+    padding: 11px 14px;
     margin-bottom: 12px;
     display: flex;
     align-items: center;
     gap: 12px;
-    min-height: 62px;
+    min-height: 64px;
   }
 
   .live-emoji {
-    font-size: 1.85rem;
+    font-size: 1.95rem;
     line-height: 1;
     flex-shrink: 0;
   }
 
-  .leg-title {
+  .live-text .leg-title {
     font-family: 'Fredoka', sans-serif;
-    font-size: 1rem;
+    font-size: 1.02rem;
     color: #6E3D1A;
   }
 
-  .leg-desc {
-    font-size: 0.85rem;
+  .live-text .leg-desc {
+    font-size: 0.87rem;
     color: #4A3E33;
-    line-height: 1.35;
   }
 
   #realMap {
@@ -91,32 +97,32 @@
     height: 360px;
     border-radius: 16px;
     border: 2px solid #EFE4CE;
+    background: #EDE8DC;
     z-index: 1;
   }
 
   .traveler-pin {
-    width: 40px;
-    height: 40px;
+    width: 42px;
+    height: 42px;
     background: #FFFFFF;
     border: 3px solid #E85D4A;
     border-radius: 50%;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.28);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 21px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.28);
+    font-size: 22px;
   }
 
-  .station-tag {
-    background: #FFFFFF;
-    border: 2px solid #1E2D3D;
-    border-radius: 8px;
-    padding: 2px 7px;
+  .stop-badge {
+    background: #1E2D3D;
+    color: #fff;
     font-family: 'Fredoka', sans-serif;
     font-size: 11px;
-    color: #1E2D3D;
+    padding: 3px 8px;
+    border-radius: 999px;
     white-space: nowrap;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.25);
   }
 
   .leg-pills {
@@ -128,22 +134,22 @@
 
   .leg-pill {
     background: #F5EFE4;
-    border: 2px solid transparent;
     border-radius: 10px;
     padding: 8px 4px;
     text-align: center;
-    font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: 0.72rem;
     font-weight: 700;
-    color: #6C6055;
+    color: #7A6E62;
+    border: 2px solid transparent;
     cursor: pointer;
-    -webkit-appearance: none;
+    -webkit-tap-highlight-color: transparent;
   }
 
   .leg-pill.active {
     background: #FFF6E0;
     border-color: #E85D4A;
     color: #1E2D3D;
+    transform: translateY(-2px);
   }
 
   .leg-pill span {
@@ -157,15 +163,15 @@
 
 <div class="map-card">
   <div class="map-header">
-    <h2>🗺️ Ari Condo to Bang Pho Wood Street</h2>
-    <button type="button" class="replay-btn" id="replayBtn">↻ Replay</button>
+    <h2>🗺️ Real Bangkok Street Route: Ari → Bang Pho</h2>
+    <button type="button" class="replay-btn" id="replayBtn">↻ Replay Trip</button>
   </div>
 
   <div class="live-banner">
     <div class="live-emoji" id="bannerEmoji">🛺</div>
-    <div>
+    <div class="live-text">
       <div class="leg-title" id="bannerTitle">Leg 1: Tuk-Tuk to BTS Ari</div>
-      <div class="leg-desc" id="bannerDesc">Hopping in the condo tuk-tuk from The Aree Condo to BTS Ari Station.</div>
+      <div class="leg-desc" id="bannerDesc">Hopping in the condo tuk-tuk from The Aree Condo to BTS Ari Station...</div>
     </div>
   </div>
 
@@ -173,213 +179,209 @@
 
   <div class="leg-pills">
     <button type="button" class="leg-pill active" data-leg="0"><span>🛺</span>1. Tuk-Tuk</button>
-    <button type="button" class="leg-pill" data-leg="1"><span>🚆</span>2. BTS</button>
+    <button type="button" class="leg-pill" data-leg="1"><span>🚆</span>2. BTS Train</button>
     <button type="button" class="leg-pill" data-leg="2"><span>🚶</span>3. Transfer</button>
-    <button type="button" class="leg-pill" data-leg="3"><span>🚇</span>4. MRT</button>
-    <button type="button" class="leg-pill" data-leg="4"><span>🪵</span>5. Shop</button>
+    <button type="button" class="leg-pill" data-leg="3"><span>🚇</span>4. MRT Subway</button>
+    <button type="button" class="leg-pill" data-leg="4"><span>🪵</span>5. Woodshop</button>
   </div>
 </div>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
+  const stops = {
+    areeCondo: [13.7808, 100.5434],
+    btsAri: [13.7796, 100.5446],
+    btsSaphanKhrai: [13.7936, 100.5499],
+    btsMoChit: [13.8025, 100.5538],
+    mrtChatuchak: [13.8027, 100.5531],
+    mrtKamphaeng: [13.7989, 100.5477],
+    mrtBangSue: [13.8030, 100.5393],
+    mrtTaoPoon: [13.8062, 100.5308],
+    mrtBangPho: [13.8066, 100.5218],
+    woodStreetTurn: [13.8095, 100.5222],
+    baanincome: [13.8118, 100.5226]
+  };
+
   const legs = [
     {
       icon: "🛺",
-      title: "Leg 1: Condo Tuk-Tuk to BTS Ari",
-      desc: "Riding the condo tuk-tuk out of Ari Soi 1 to BTS Ari Station (N5).",
-      color: "#ED8936",
-      dash: "8, 8",
-      duration: 2400,
-      coords: [
-        [13.7809, 100.5416],
-        [13.7801, 100.5432],
-        [13.7796, 100.5446]
-      ]
+      title: "Leg 1: Tuk-Tuk to BTS Ari",
+      desc: "Taking the condo tuk-tuk from The Aree Condo (Ari Soi 4) out to BTS Ari Station.",
+      color: "#F6AD55",
+      dash: "6, 6",
+      duration: 2200,
+      zoom: 16,
+      coords: [stops.areeCondo, [13.7801, 100.5443], stops.btsAri]
     },
     {
       icon: "🚆",
       title: "Leg 2: BTS Skytrain North to Mo Chit",
-      desc: "Elevated BTS Sukhumvit Line past Saphan Khwai straight to Mo Chit (N8).",
-      color: "#2F855A",
+      desc: "Riding elevated above Phahonyothin Road on the BTS Light Green Line to Mo Chit.",
+      color: "#38A169",
       dash: null,
       duration: 3200,
-      coords: [
-        [13.7796, 100.5446],
-        [13.7936, 100.5498],
-        [13.8023, 100.5538]
-      ]
+      zoom: 14,
+      coords: [stops.btsAri, stops.btsSaphanKhrai, stops.btsMoChit]
     },
     {
       icon: "🚶",
       title: "Leg 3: Walk Down to MRT Subway",
-      desc: "Heading down the Skytrain stairs to underground MRT Chatuchak Park (BL13).",
+      desc: "Walking down the Skytrain stairs to connect to MRT Chatuchak Park Station.",
       color: "#718096",
-      dash: "5, 6",
+      dash: "5, 5",
       duration: 1800,
-      coords: [
-        [13.8023, 100.5538],
-        [13.8031, 100.5546]
-      ]
+      zoom: 16,
+      coords: [stops.btsMoChit, stops.mrtChatuchak]
     },
     {
       icon: "🚇",
       title: "Leg 4: MRT Blue Line Subway to Bang Pho",
-      desc: "Underground through Bang Sue & Tao Poon to Bang Pho Station (BL09).",
-      color: "#2B6CB0",
+      desc: "Riding underground through Kamphaeng Phet, Bang Sue & Tao Poon to Bang Pho (BL09).",
+      color: "#3182CE",
       dash: null,
-      duration: 3600,
-      coords: [
-        [13.8031, 100.5546],
-        [13.8041, 100.5488],
-        [13.8035, 100.5396],
-        [13.8062, 100.5307],
-        [13.8066, 100.5218]
-      ]
+      duration: 3800,
+      zoom: 14,
+      coords: [stops.mrtChatuchak, stops.mrtKamphaeng, stops.mrtBangSue, stops.mrtTaoPoon, stops.mrtBangPho]
     },
     {
       icon: "🚶",
-      title: "Leg 5: Walk Along Bang Pho Wood Street",
-      desc: "Strolling down Pracharat Sai 1 Road straight to Baanincome Woodshop!",
-      color: "#D69E2E",
+      title: "Leg 5: Stroll Wood Street to Baanincome",
+      desc: "Walking north up Pracha Rat Sai 1 (Bang Pho Wood Street) right into Baanincome Woodshop!",
+      color: "#E85D4A",
       dash: "6, 6",
       duration: 2400,
-      coords: [
-        [13.8066, 100.5218],
-        [13.8044, 100.5214],
-        [13.8023, 100.5211]
-      ]
+      zoom: 16,
+      coords: [stops.mrtBangPho, stops.woodStreetTurn, stops.baanincome]
     }
   ];
 
-  const map = L.map('realMap', { zoomControl: true }).setView([13.794, 100.538], 13);
+  const map = L.map('realMap', { zoomControl: true }).setView([13.795, 100.538], 13);
 
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-    attribution: '&copy; OpenStreetMap &copy; CARTO',
+  // 100% Free, keyless OpenStreetMap tiles (never requires an API key)
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap contributors',
     maxZoom: 19
   }).addTo(map);
 
-  const allPoints = [];
   legs.forEach(leg => {
     L.polyline(leg.coords, {
       color: leg.color,
-      weight: 6,
-      opacity: 0.85,
+      weight: 5,
+      opacity: 0.9,
       dashArray: leg.dash
     }).addTo(map);
-    leg.coords.forEach(c => allPoints.push(c));
   });
 
-  const landmarks = [
-    { pos: [13.7809, 100.5416], label: "🏠 The Aree Condo" },
-    { pos: [13.7796, 100.5446], label: "BTS Ari" },
-    { pos: [13.8023, 100.5538], label: "BTS Mo Chit / MRT Chatuchak" },
-    { pos: [13.8066, 100.5218], label: "MRT Bang Pho" },
-    { pos: [13.8023, 100.5211], label: "🪵 Baanincome Woodshop" }
+  const keyStops = [
+    { pos: stops.areeCondo, label: "🏠 The Aree Condo" },
+    { pos: stops.btsAri, label: "🚆 BTS Ari" },
+    { pos: stops.btsMoChit, label: "🔄 Mo Chit / Chatuchak" },
+    { pos: stops.mrtBangPho, label: "🚇 MRT Bang Pho" },
+    { pos: stops.baanincome, label: "🪵 Baanincome Woodshop" }
   ];
 
-  landmarks.forEach(lm => {
-    L.marker(lm.pos, {
-      icon: L.divIcon({
-        className: '',
-        html: `<div class="station-tag">${lm.label}</div>`,
-        iconSize: [140, 24],
-        iconAnchor: [70, -8]
-      })
-    }).addTo(map);
+  keyStops.forEach(s => {
+    L.circleMarker(s.pos, {
+      radius: 6,
+      fillColor: "#FFFFFF",
+      color: "#1E2D3D",
+      weight: 3,
+      fillOpacity: 1
+    }).addTo(map).bindTooltip(s.label, {
+      permanent: true,
+      direction: "top",
+      offset: [0, -6],
+      className: "stop-badge"
+    });
   });
 
-  map.fitBounds(allPoints, { padding: [36, 36] });
-
-  function makeTravelerIcon(emoji) {
+  function createTravelerIcon(emoji) {
     return L.divIcon({
-      className: '',
+      className: "",
       html: `<div class="traveler-pin">${emoji}</div>`,
-      iconSize: [40, 40],
-      iconAnchor: [20, 20]
+      iconSize: [42, 42],
+      iconAnchor: [21, 21]
     });
   }
 
-  const travelerMarker = L.marker(legs[0].coords[0], {
-    icon: makeTravelerIcon("🛺"),
+  const travelerMarker = L.marker(stops.areeCondo, {
+    icon: createTravelerIcon("🛺"),
     zIndexOffset: 1000
   }).addTo(map);
 
-  let timerId = null;
+  let animTimer = null;
+  let nextLegTimeout = null;
 
-  function setUI(idx) {
-    const leg = legs[idx];
+  function updateUI(legIndex) {
+    const leg = legs[legIndex];
     document.getElementById('bannerEmoji').textContent = leg.icon;
     document.getElementById('bannerTitle').textContent = leg.title;
     document.getElementById('bannerDesc').textContent = leg.desc;
-    travelerMarker.setIcon(makeTravelerIcon(leg.icon));
+    travelerMarker.setIcon(createTravelerIcon(leg.icon));
 
-    document.querySelectorAll('.leg-pill').forEach((btn, i) => {
-      btn.classList.toggle('active', i === idx);
+    document.querySelectorAll('.leg-pill').forEach((btn, idx) => {
+      btn.classList.toggle('active', idx === legIndex);
     });
   }
 
-  function interp(coords, t) {
+  function interpolateCoords(coords, t) {
     const segs = coords.length - 1;
     const scaled = t * segs;
     const i = Math.min(Math.floor(scaled), segs - 1);
-    const localT = scaled - i;
-    return [
-      coords[i][0] + (coords[i + 1][0] - coords[i][0]) * localT,
-      coords[i][1] + (coords[i + 1][1] - coords[i][1]) * localT
-    ];
+    const localT = scaled - idx;
+    const lat = coords[i][0] + (coords[i + 1][0] - coords[i][0]) * localT;
+    const lng = coords[i][1] + (coords[i + 1][1] - coords[i][1]) * localT;
+    return [lat, lng];
   }
 
-  function playLeg(idx) {
-    if (idx >= legs.length) {
+  function runLeg(legIndex) {
+    if (legIndex >= legs.length) {
       document.getElementById('bannerEmoji').textContent = "🪵";
       document.getElementById('bannerTitle').textContent = "Arrived at Baanincome Woodshop!";
-      document.getElementById('bannerDesc').textContent = "Specs handed off on Bang Pho Wood Street!";
-      travelerMarker.setIcon(makeTravelerIcon("🪵"));
+      document.getElementById('bannerDesc').textContent = "Pracha Rat Sai 1 Soi 24 • Specs handed off for our 22 Thai teak fobs!";
+      travelerMarker.setIcon(createTravelerIcon("🪵"));
+      map.flyTo(stops.baanincome, 16, { duration: 1.0 });
       return;
     }
 
-    setUI(idx);
-    const leg = legs[idx];
-    const steps = 45;
-    const stepMs = Math.round(leg.duration / steps);
-    let step = 0;
+    updateUI(legIndex);
+    const leg = legs[legIndex];
+    const startPt = leg.coords[0];
+    travelerMarker.setLatLng(startPt);
+    map.flyTo(startPt, leg.zoom, { duration: 0.8 });
 
-    timerId = setInterval(() => {
-      step++;
-      const t = Math.min(step / steps, 1);
-      const pos = interp(leg.coords, t);
+    const startTime = performance.now();
+
+    function tick(now) {
+      const progress = Math.min((now - startTime) / leg.duration, 1);
+      const pos = interpolateCoords(leg.coords, progress);
       travelerMarker.setLatLng(pos);
 
-      if (step >= steps) {
-        clearInterval(timerId);
-        timerId = setTimeout(() => playLeg(idx + 1), 450);
+      if (progress < 1) {
+        animTimer = requestAnimationFrame(tick);
+      } else {
+        nextLegTimeout = setTimeout(() => runLeg(legIndex + 1), 650);
       }
-    }, stepMs);
-  }
-
-  function startTrip() {
-    if (timerId) {
-      clearInterval(timerId);
-      clearTimeout(timerId);
     }
-    map.fitBounds(allPoints, { padding: [36, 36] });
-    playLeg(0);
+
+    animTimer = requestAnimationFrame(tick);
   }
 
-  document.getElementById('replayBtn').addEventListener('click', startTrip);
+  function startJourney(fromIndex = 0) {
+    if (animTimer) cancelAnimationFrame(animTimer);
+    if (nextLegTimeout) clearTimeout(nextLegTimeout);
+    runLeg(fromIndex);
+  }
+
+  document.getElementById('replayBtn').addEventListener('click', () => startJourney(0));
 
   document.querySelectorAll('.leg-pill').forEach(btn => {
     btn.addEventListener('click', () => {
-      if (timerId) {
-        clearInterval(timerId);
-        clearTimeout(timerId);
-      }
       const idx = parseInt(btn.getAttribute('data-leg'), 10);
-      playLeg(idx);
+      startJourney(idx);
     });
   });
 
-  setTimeout(startTrip, 600);
+  setTimeout(() => startJourney(0), 600);
 </script>
 
 </body>
