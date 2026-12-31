@@ -143,7 +143,7 @@
   .stop-card {
     background: var(--paper);
     border-radius: 24px;
-    padding: 26px 22px 28px;
+    padding: 26px 20px 28px;
     margin-bottom: 30px;
     box-shadow: 0 10px 25px rgba(42, 36, 30, 0.07);
     border: 2px solid #F3E8D4;
@@ -244,7 +244,7 @@
     margin-top: 8px;
   }
 
-  /* Landscape Spec Sheet Cards (Rotates sideways portrait PDFs upright into landscape!) */
+  /* Landscape Spec Sheet Cards */
   .spec-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -302,50 +302,58 @@
     display: block;
   }
 
-  /* Polaroid Grid */
+  /* Full-Frame Uncropped Polaroid Grid */
   .polaroid-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 18px;
-    margin-top: 14px;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 22px;
+    margin-top: 16px;
   }
 
   .polaroid {
     background: #FFFFFF;
-    padding: 11px 11px 16px;
-    border-radius: 10px;
+    padding: 12px 12px 18px;
+    border-radius: 12px;
     border: 1.5px solid #EDE3D2;
     box-shadow: 0 8px 18px rgba(42, 36, 30, 0.09);
     transition: transform 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
   }
 
-  .polaroid:nth-child(odd) { transform: rotate(-1.1deg); }
-  .polaroid:nth-child(even) { transform: rotate(1.1deg); }
+  .polaroid:nth-child(odd) { transform: rotate(-0.8deg); }
+  .polaroid:nth-child(even) { transform: rotate(0.8deg); }
   .polaroid:hover { transform: rotate(0deg) scale(1.01); }
 
+  /* Show 100% of every photo & LINE screenshot with zero cropping */
   .polaroid img {
     width: 100%;
-    height: 230px;
-    object-fit: cover;
-    border-radius: 6px;
+    height: auto;
+    max-height: 520px;
+    object-fit: contain;
+    border-radius: 8px;
     display: block;
-    background: #F4ECE0;
+    background: #FAF5EB;
   }
 
-  /* Video Card with First-Frame Canvas Poster & Play Overlay */
+  /* Full-Frame Video Box (No Cropping) */
   .video-box {
     position: relative;
     width: 100%;
-    height: 240px;
     border-radius: 8px;
     overflow: hidden;
-    background: linear-gradient(135deg, #283848, #1A2530);
+    background: #1E2D3D;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .video-box video {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    height: auto;
+    max-height: 480px;
+    object-fit: contain;
     display: block;
   }
 
@@ -353,10 +361,10 @@
     position: absolute;
     top: 10px;
     left: 10px;
-    background: rgba(30, 45, 61, 0.85);
+    background: rgba(30, 45, 61, 0.88);
     color: #F4B942;
     font-family: 'Fredoka', sans-serif;
-    font-size: 0.74rem;
+    font-size: 0.76rem;
     padding: 4px 10px;
     border-radius: 999px;
     pointer-events: none;
@@ -365,20 +373,20 @@
 
   .caption {
     font-family: 'Patrick Hand', cursive;
-    font-size: 1.15rem;
+    font-size: 1.18rem;
     color: #3D332A;
-    margin-top: 10px;
+    margin-top: 12px;
     line-height: 1.25;
     text-align: center;
   }
 
-  /* Embedded Real Street Map Widget */
+  /* Embedded Real Street Map Widget with Stationary Callout & Dynamic Pointer */
   .map-widget {
     background: #FFFDF8;
     border-radius: 18px;
     border: 2px solid #EADBC2;
     padding: 14px;
-    margin: 16px 0 20px;
+    margin: 16px 0 22px;
   }
 
   .map-header {
@@ -408,27 +416,66 @@
     -webkit-tap-highlight-color: transparent;
   }
 
-  #realMap {
+  .map-stage {
+    position: relative;
     width: 100%;
-    height: 390px;
+    height: 410px;
     border-radius: 14px;
+    overflow: hidden;
     border: 2px solid #EFE4CE;
     background: #EDE8DC;
+  }
+
+  #realMap {
+    width: 100%;
+    height: 100%;
     z-index: 1;
   }
 
-  .traveler-wrap {
-    position: relative;
-    width: 44px;
-    height: 44px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  /* Stationary Dark Callout Box at Top-Left of Map */
+  .stationary-callout {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 600;
+    background: rgba(30, 45, 61, 0.95);
+    color: #FFFFFF;
+    padding: 10px 14px;
+    border-radius: 14px;
+    border: 2px solid #F4B942;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.28);
+    max-width: 245px;
+    pointer-events: none;
+  }
+
+  .callout-title {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 0.92rem;
+    color: #F4B942;
+    line-height: 1.2;
+    margin-bottom: 3px;
+  }
+
+  .callout-sub {
+    font-size: 0.77rem;
+    color: #F7FAFC;
+    line-height: 1.3;
+  }
+
+  /* Dynamic SVG Pointer Line Connecting Stationary Box to Moving Icon */
+  .pointer-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 550;
   }
 
   .traveler-pin {
-    width: 44px;
-    height: 44px;
+    width: 42px;
+    height: 42px;
     background: #FFFFFF;
     border: 3.5px solid #E85D4A;
     border-radius: 50%;
@@ -436,58 +483,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 23px;
-    z-index: 2;
-  }
-
-  .callout-bubble {
-    position: absolute;
-    bottom: 52px;
-    left: 50%;
-    transform: translateX(-50%) scale(0.92);
-    background: #1E2D3D;
-    color: #FFFFFF;
-    padding: 8px 12px;
-    border-radius: 12px;
-    border: 2px solid #F4B942;
-    box-shadow: 0 6px 18px rgba(0,0,0,0.28);
-    width: max-content;
-    max-width: 245px;
-    text-align: center;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.25s ease, transform 0.25s ease;
-    z-index: 10;
-  }
-
-  .callout-bubble.show {
-    opacity: 1;
-    transform: translateX(-50%) scale(1);
-  }
-
-  .callout-bubble::after {
-    content: "";
-    position: absolute;
-    top: 100%;
-    left: 50%;
-    margin-left: -7px;
-    border-width: 7px;
-    border-style: solid;
-    border-color: #1E2D3D transparent transparent transparent;
-  }
-
-  .callout-title {
-    font-family: 'Fredoka', sans-serif;
-    font-size: 0.85rem;
-    color: #F4B942;
-    line-height: 1.2;
-    margin-bottom: 2px;
-  }
-
-  .callout-sub {
-    font-size: 0.74rem;
-    color: #F7FAFC;
-    line-height: 1.25;
+    font-size: 22px;
   }
 
   .stop-badge {
@@ -620,7 +616,7 @@
           <a class="spec-open-btn" href="Geminispec%20for%20woodshop.pdf.pdf" target="_blank">Open Full PDF ↗</a>
         </div>
         <div class="landscape-frame">
-          <iframe src="Geminispec%20for%20woodshop.pdf.pdf#view=FitH" title="Woodshop Specification PDF"></iframe>
+          <iframe src="Geminispec%20for%20woodshop.pdf.pdf#view=Fit" title="Woodshop Specification PDF"></iframe>
         </div>
       </div>
 
@@ -630,7 +626,7 @@
           <a class="spec-open-btn" href="Gemini%20spec%20for%20attaching%20split%20ring.pdf" target="_blank">Open Full PDF ↗</a>
         </div>
         <div class="landscape-frame">
-          <iframe src="Gemini%20spec%20for%20attaching%20split%20ring.pdf#view=FitH" title="Attachment Specification PDF"></iframe>
+          <iframe src="Gemini%20spec%20for%20attaching%20split%20ring.pdf#view=Fit" title="Attachment Specification PDF"></iframe>
         </div>
       </div>
     </div>
@@ -646,13 +642,28 @@
       With our bilingual specs ready, we hopped on the condo tuk-tuk, rode the BTS Skytrain north, transferred to the MRT subway, and strolled down Bangkok's famous <strong>Bang Pho Wood Street</strong>—where family-run timber shops carve everything from giant temple doors to tiny custom keychains!
     </p>
 
-    <!-- Embedded Live Animated Street Map -->
+    <!-- Embedded Live Animated Street Map with Stationary Box + Pointer -->
     <div class="map-widget">
       <div class="map-header">
         <h3>🗺️ Our Door-to-Shop Route: Ari → Bang Pho</h3>
         <button type="button" class="replay-btn" id="replayBtn">↻ Replay Trip</button>
       </div>
-      <div id="realMap"></div>
+      <div class="map-stage" id="mapStage">
+        <div class="stationary-callout" id="stationaryBox">
+          <div class="callout-title" id="calloutTitle">1. Condo Tuk-Tuk</div>
+          <div class="callout-sub" id="calloutSub">Leaving The Aree Condo → BTS Ari</div>
+        </div>
+        <svg class="pointer-overlay" id="pointerSvg">
+          <defs>
+            <marker id="arrowHead" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+              <path d="M0,1 L7,4 L0,7 Z" fill="#E85D4A"/>
+            </marker>
+          </defs>
+          <line id="pointerLine" x1="140" y1="68" x2="200" y2="200" stroke="#E85D4A" stroke-width="2.5" stroke-dasharray="5,4" marker-end="url(#arrowHead)"/>
+          <circle id="pointerAnchor" cx="140" cy="68" r="4" fill="#F4B942" stroke="#1E2D3D" stroke-width="1.5"/>
+        </svg>
+        <div id="realMap"></div>
+      </div>
       <div class="leg-pills">
         <button type="button" class="leg-pill active" data-leg="0"><span>🛺</span>1. Tuk-Tuk</button>
         <button type="button" class="leg-pill" data-leg="1"><span>🚆</span>2. BTS Train</button>
@@ -711,8 +722,8 @@
       </div>
 
       <div class="polaroid">
-        <img src="LINE%20SHOP%20SENDING%20ENGRAVING%20LAYOUT.PNG" alt="LINE engraving proof">
-        <div class="caption">The shop sends back our 22-name engraving proof!</div>
+        <img id="layoutProofImg" src="LINE%20SHOP%20SENDING%20ENGRAVING%20LAYOUT.PNG" alt="LINE engraving proof">
+        <div class="caption">The shop sends back our custom engraving layout proof!</div>
       </div>
 
       <div class="polaroid">
@@ -758,7 +769,27 @@
 </div>
 
 <script>
-  // Automatically capture a crisp video frame onto a canvas poster if browser supports it
+  // Smart extension & case fallback for LINE engraving proof image
+  (function() {
+    const img = document.getElementById('layoutProofImg');
+    const candidates = [
+      'LINE%20SHOP%20SENDING%20ENGRAVING%20LAYOUT.png',
+      'LINE%20SHOP%20SENDING%20ENGRAVING%20LAYOUT.jpeg',
+      'LINE%20SHOP%20SENDING%20ENGRAVING%20LAYOUT.jpg',
+      'LINE%20SHOP%20SENDING%20ENGRAVING%20LAYOUT%20.PNG',
+      'LINE%20SHOP%20SENDING%20ENGRAVING%20LAYOUT%20.png',
+      'IMG_6642.jpeg',
+      'IMG_6804.jpeg'
+    ];
+    let attempt = 0;
+    img.onerror = function() {
+      if (attempt < candidates.length) {
+        img.src = candidates[attempt++];
+      }
+    };
+  })();
+
+  // Capture crisp video frame onto poster if browser permits
   document.querySelectorAll('video.snap-video').forEach(vid => {
     vid.addEventListener('loadeddata', function() {
       try {
@@ -787,7 +818,7 @@
     }
   }
 
-  // Embedded Real Street Map Animation
+  // Embedded Real Street Map Animation with Stationary Box + Dynamic Pointer Line
   const stops = {
     areeCondo: [13.7808, 100.5434],
     btsAri: [13.7796, 100.5446],
@@ -858,8 +889,9 @@
     stops.baanincome
   ];
 
-  const map = L.map('realMap', { zoomControl: true });
-  map.fitBounds(allRoutePoints, { padding: [55, 45] });
+  const map = L.map('realMap', { zoomControl: false });
+  L.control.zoom({ position: 'bottomright' }).addTo(map);
+  map.fitBounds(allRoutePoints, { padding: [65, 50] });
 
   L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
     attribution: 'Tiles &copy; Esri &mdash; Source: Esri, HERE, Garmin, OpenStreetMap contributors',
@@ -897,27 +929,53 @@
     });
   });
 
-  function createTravelerIcon(emoji, title, sub, showBubble) {
+  function createTravelerIcon(emoji) {
     return L.divIcon({
       className: "",
-      html: `
-        <div class="traveler-wrap">
-          <div class="callout-bubble ${showBubble ? 'show' : ''}">
-            <div class="callout-title">${title}</div>
-            <div class="callout-sub">${sub}</div>
-          </div>
-          <div class="traveler-pin">${emoji}</div>
-        </div>
-      `,
-      iconSize: [44, 44],
-      iconAnchor: [22, 22]
+      html: `<div class="traveler-pin">${emoji}</div>`,
+      iconSize: [42, 42],
+      iconAnchor: [21, 21]
     });
   }
 
   const travelerMarker = L.marker(stops.areeCondo, {
-    icon: createTravelerIcon("🛺", legs[0].popupTitle, legs[0].popupSub, true),
+    icon: createTravelerIcon("🛺"),
     zIndexOffset: 1000
   }).addTo(map);
+
+  // Update SVG line connecting the stationary callout box to the moving pin
+  function updatePointerLine() {
+    const box = document.getElementById('stationaryBox');
+    const stage = document.getElementById('mapStage');
+    const line = document.getElementById('pointerLine');
+    const anchor = document.getElementById('pointerAnchor');
+    if (!box || !stage || !line) return;
+
+    const stageRect = stage.getBoundingClientRect();
+    const boxRect = box.getBoundingClientRect();
+    const pt = map.latLngToContainerPoint(travelerMarker.getLatLng());
+
+    // Anchor from bottom-right edge of stationary box
+    const x1 = (boxRect.right - stageRect.left) - 18;
+    const y1 = (boxRect.bottom - stageRect.top);
+
+    // Stop pointer line slightly short of the circular pin edge
+    const dx = pt.x - x1;
+    const dy = pt.y - y1;
+    const dist = Math.hypot(dx, dy) || 1;
+    const pad = 24;
+    const x2 = dist > pad ? pt.x - (dx / dist) * pad : pt.x;
+    const y2 = dist > pad ? pt.y - (dy / dist) * pad : pt.y;
+
+    anchor.setAttribute('cx', x1);
+    anchor.setAttribute('cy', y1);
+    line.setAttribute('x1', x1);
+    line.setAttribute('y1', y1);
+    line.setAttribute('x2', x2);
+    line.setAttribute('y2', y2);
+  }
+
+  map.on('move zoom viewreset', updatePointerLine);
 
   let animTimer = null;
   let pauseTimeout = null;
@@ -941,9 +999,10 @@
   function runLeg(legIndex) {
     if (legIndex >= legs.length) {
       travelerMarker.setLatLng(stops.baanincome);
-      travelerMarker.setIcon(
-        createTravelerIcon("🪵", "Arrived at Baanincome!", "Specs handed off for 22 teak keychains!", true)
-      );
+      travelerMarker.setIcon(createTravelerIcon("🪵"));
+      document.getElementById('calloutTitle').textContent = "Arrived at Baanincome!";
+      document.getElementById('calloutSub').textContent = "Specs handed off for our Thai teak keychains!";
+      updatePointerLine();
       return;
     }
 
@@ -951,7 +1010,10 @@
     const leg = legs[legIndex];
     const startPt = leg.coords[0];
     travelerMarker.setLatLng(startPt);
-    travelerMarker.setIcon(createTravelerIcon(leg.icon, leg.popupTitle, leg.popupSub, true));
+    travelerMarker.setIcon(createTravelerIcon(leg.icon));
+    document.getElementById('calloutTitle').textContent = leg.popupTitle;
+    document.getElementById('calloutSub').textContent = leg.popupSub;
+    updatePointerLine();
 
     pauseTimeout = setTimeout(() => {
       const startTime = performance.now();
@@ -960,6 +1022,7 @@
         const progress = Math.min((now - startTime) / leg.duration, 1);
         const pos = interpolateCoords(leg.coords, progress);
         travelerMarker.setLatLng(pos);
+        updatePointerLine();
 
         if (progress < 1) {
           animTimer = requestAnimationFrame(tick);
@@ -975,7 +1038,7 @@
   function startJourney(fromIndex = 0) {
     if (animTimer) cancelAnimationFrame(animTimer);
     if (pauseTimeout) clearTimeout(pauseTimeout);
-    map.fitBounds(allRoutePoints, { padding: [55, 45] });
+    map.fitBounds(allRoutePoints, { padding: [65, 50] });
     runLeg(fromIndex);
   }
 
