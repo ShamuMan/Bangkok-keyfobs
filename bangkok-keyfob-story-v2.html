@@ -326,7 +326,6 @@
   .polaroid:nth-child(even) { transform: rotate(0.8deg); }
   .polaroid:hover { transform: rotate(0deg) scale(1.01); }
 
-  /* Show 100% of every photo & LINE screenshot with zero cropping */
   .polaroid img {
     width: 100%;
     height: auto;
@@ -337,7 +336,7 @@
     background: #FAF5EB;
   }
 
-  /* Full-Frame Video Box (No Cropping) */
+  /* Full-Frame Video Box */
   .video-box {
     position: relative;
     width: 100%;
@@ -380,7 +379,7 @@
     text-align: center;
   }
 
-  /* Embedded Real Street Map Widget with Stationary Callout & Dynamic Pointer */
+  /* Embedded Real Street Map Widget with Stationary Callout & Bolder Pointer */
   .map-widget {
     background: #FFFDF8;
     border-radius: 18px;
@@ -432,7 +431,6 @@
     z-index: 1;
   }
 
-  /* Stationary Dark Callout Box at Top-Left of Map */
   .stationary-callout {
     position: absolute;
     top: 12px;
@@ -462,7 +460,6 @@
     line-height: 1.3;
   }
 
-  /* Dynamic SVG Pointer Line Connecting Stationary Box to Moving Icon */
   .pointer-overlay {
     position: absolute;
     top: 0;
@@ -642,7 +639,7 @@
       With our bilingual specs ready, we hopped on the condo tuk-tuk, rode the BTS Skytrain north, transferred to the MRT subway, and strolled down Bangkok's famous <strong>Bang Pho Wood Street</strong>—where family-run timber shops carve everything from giant temple doors to tiny custom keychains!
     </p>
 
-    <!-- Embedded Live Animated Street Map with Stationary Box + Pointer -->
+    <!-- Embedded Live Animated Street Map with Stationary Box + Bolder Pointer -->
     <div class="map-widget">
       <div class="map-header">
         <h3>🗺️ Our Door-to-Shop Route: Ari → Bang Pho</h3>
@@ -655,12 +652,14 @@
         </div>
         <svg class="pointer-overlay" id="pointerSvg">
           <defs>
-            <marker id="arrowHead" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-              <path d="M0,1 L7,4 L0,7 Z" fill="#E85D4A"/>
+            <marker id="arrowHead" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto">
+              <path d="M0,1 L9,5 L0,9 L2.2,5 Z" fill="#E85D4A" stroke="#1E2D3D" stroke-width="0.8"/>
             </marker>
           </defs>
-          <line id="pointerLine" x1="140" y1="68" x2="200" y2="200" stroke="#E85D4A" stroke-width="2.5" stroke-dasharray="5,4" marker-end="url(#arrowHead)"/>
-          <circle id="pointerAnchor" cx="140" cy="68" r="4" fill="#F4B942" stroke="#1E2D3D" stroke-width="1.5"/>
+          <!-- Outer contrast halo behind pointer arrow so it stands out on any street color -->
+          <line id="pointerHalo" x1="140" y1="68" x2="200" y2="200" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity="0.85"/>
+          <line id="pointerLine" x1="140" y1="68" x2="200" y2="200" stroke="#E85D4A" stroke-width="4.2" stroke-linecap="round" marker-end="url(#arrowHead)"/>
+          <circle id="pointerAnchor" cx="140" cy="68" r="5.5" fill="#F4B942" stroke="#1E2D3D" stroke-width="2"/>
         </svg>
         <div id="realMap"></div>
       </div>
@@ -680,11 +679,6 @@
       </div>
 
       <div class="polaroid">
-        <img src="Bang%20Pho%20Subway%20stop.jpeg" alt="Bang Pho MRT Subway Stop">
-        <div class="caption">Arriving at Bang Pho MRT Station (BL09).</div>
-      </div>
-
-      <div class="polaroid">
         <div class="video-box">
           <span class="video-badge">🎬 Tap Play • MRT Ride</span>
           <video class="snap-video" controls playsinline preload="metadata" poster="Bang%20Pho%20Subway%20stop.jpeg">
@@ -693,6 +687,17 @@
           </video>
         </div>
         <div class="caption">Riding the Bangkok MRT toward Wood Street.</div>
+      </div>
+
+      <div class="polaroid">
+        <img src="Bang%20Pho%20Subway%20stop.jpeg" alt="Bang Pho MRT Subway Stop">
+        <div class="caption">Arriving at Bang Pho MRT Station (BL09).</div>
+      </div>
+
+      <!-- Restored Wood Street Archway in exact arrival sequence -->
+      <div class="polaroid">
+        <img src="Entrance%20to%20BangPho%20wood%20working%20district.jpeg" alt="Welcome archway to Bang Pho Woodworking District">
+        <div class="caption">Arriving at the gateway to Bang Pho Wood Street!</div>
       </div>
 
       <div class="polaroid">
@@ -711,19 +716,16 @@
         <div class="caption">Baanincome—the shop that brought our specs to life.</div>
       </div>
 
-      <div class="polaroid">
-        <img src="Shy%20woodShop%20owner.jpg" alt="Woodshop craftsperson">
-        <div class="caption">Our friendly woodshop maker (a little camera-shy!).</div>
-      </div>
-
+      <!-- Early LINE communication showing shop offerings -->
       <div class="polaroid">
         <img src="LINE%20shop%20early%20communication%20.PNG" alt="Early LINE chat with woodshop">
-        <div class="caption">Coordinating wood thickness &amp; slot measurements on LINE.</div>
+        <div class="caption">Checking out the shop's wood offerings &amp; early chat on LINE.</div>
       </div>
 
+      <!-- Newly restored layout proof screenshot placed immediately after shop offerings -->
       <div class="polaroid">
-        <img id="layoutProofImg" src="LINE%20SHOP%20SENDING%20ENGRAVING%20LAYOUT.PNG" alt="LINE engraving proof">
-        <div class="caption">The shop sends back our custom engraving layout proof!</div>
+        <img id="layoutProofImg" src="LINE%20SHOP%20SENDING%20ENGRAVING%20LAYOUT.PNG" alt="LINE engraving layout proof">
+        <div class="caption">Laying out the cutting and engraving specs.</div>
       </div>
 
       <div class="polaroid">
@@ -769,7 +771,7 @@
 </div>
 
 <script>
-  // Smart extension & case fallback for LINE engraving proof image
+  // Smart extension & case fallback for the LINE layout proof image
   (function() {
     const img = document.getElementById('layoutProofImg');
     const candidates = [
@@ -818,7 +820,7 @@
     }
   }
 
-  // Embedded Real Street Map Animation with Stationary Box + Dynamic Pointer Line
+  // Embedded Real Street Map Animation with Stationary Box + Bolder Pointer Line
   const stops = {
     areeCondo: [13.7808, 100.5434],
     btsAri: [13.7796, 100.5446],
@@ -943,11 +945,11 @@
     zIndexOffset: 1000
   }).addTo(map);
 
-  // Update SVG line connecting the stationary callout box to the moving pin
   function updatePointerLine() {
     const box = document.getElementById('stationaryBox');
     const stage = document.getElementById('mapStage');
     const line = document.getElementById('pointerLine');
+    const halo = document.getElementById('pointerHalo');
     const anchor = document.getElementById('pointerAnchor');
     if (!box || !stage || !line) return;
 
@@ -955,20 +957,22 @@
     const boxRect = box.getBoundingClientRect();
     const pt = map.latLngToContainerPoint(travelerMarker.getLatLng());
 
-    // Anchor from bottom-right edge of stationary box
     const x1 = (boxRect.right - stageRect.left) - 18;
     const y1 = (boxRect.bottom - stageRect.top);
 
-    // Stop pointer line slightly short of the circular pin edge
     const dx = pt.x - x1;
     const dy = pt.y - y1;
     const dist = Math.hypot(dx, dy) || 1;
-    const pad = 24;
+    const pad = 25;
     const x2 = dist > pad ? pt.x - (dx / dist) * pad : pt.x;
     const y2 = dist > pad ? pt.y - (dy / dist) * pad : pt.y;
 
     anchor.setAttribute('cx', x1);
     anchor.setAttribute('cy', y1);
+    halo.setAttribute('x1', x1);
+    halo.setAttribute('y1', y1);
+    halo.setAttribute('x2', x2);
+    halo.setAttribute('y2', y2);
     line.setAttribute('x1', x1);
     line.setAttribute('y1', y1);
     line.setAttribute('x2', x2);
