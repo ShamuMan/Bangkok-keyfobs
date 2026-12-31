@@ -3,18 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>From Bangkok With Love | Dave &amp; Dana's Keychain Adventure</title>
+<title>Bangkok Wood Keychain Adventure • From Dave & Dana</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Patrick+Hand&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Patrick+Hand&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
   :root {
-    --bg: #FFF9EE;
-    --card: #FFFFFF;
+    --cream: #FFF9EE;
+    --paper: #FFFFFF;
     --teak: #A86432;
     --teak-dark: #6E3D1A;
-    --gold: #F4B942;
+    --brass: #E2A93B;
     --coral: #E85D4A;
-    --teal: #1E8C8A;
+    --teal: #2A8C82;
     --navy: #1E2D3D;
     --ink: #2A241E;
     --muted: #6C6055;
@@ -23,89 +25,74 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
-    background-color: var(--bg);
-    background-image:
-      radial-gradient(#E8D8B9 1.2px, transparent 1.2px),
-      radial-gradient(#E8D8B9 1.2px, var(--bg) 1.2px);
-    background-size: 36px 36px;
-    background-position: 0 0, 18px 18px;
+    background-color: var(--cream);
+    background-image: radial-gradient(#E8DEC8 1px, transparent 1px);
+    background-size: 20px 20px;
+    font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
     color: var(--ink);
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    line-height: 1.65;
+    line-height: 1.6;
     padding-bottom: 60px;
   }
 
-  .wrap {
+  .container {
     max-width: 780px;
     margin: 0 auto;
-    padding: 0 18px;
+    padding: 0 16px;
   }
 
-  /* Hero Postcard Header */
-  header.hero {
-    background: linear-gradient(135deg, #F5A623 0%, #E85D4A 100%);
+  /* Fun Scrapbook Header */
+  .hero {
+    background: linear-gradient(135deg, #F6A04D 0%, #E85D4A 55%, #C94242 100%);
     color: #fff;
+    padding: 46px 20px 64px;
     text-align: center;
-    padding: 46px 20px 58px;
-    border-bottom: 6px dashed #FFF9EE;
     position: relative;
-    overflow: hidden;
+    border-bottom: 6px dashed #FFF9EE;
   }
 
-  .stamp-badge {
+  .passport-stamp {
     display: inline-block;
-    border: 3px dashed rgba(255,255,255,0.85);
-    border-radius: 12px;
+    border: 2.5px dashed rgba(255,255,255,0.85);
+    border-radius: 14px;
     padding: 6px 16px;
     font-family: 'Fredoka', sans-serif;
     font-size: 0.85rem;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     transform: rotate(-2.5deg);
-    background: rgba(30, 45, 61, 0.22);
     margin-bottom: 14px;
+    background: rgba(255,255,255,0.12);
   }
 
-  header.hero h1 {
+  .hero h1 {
     font-family: 'Fredoka', sans-serif;
-    font-size: clamp(2rem, 5.5vw, 3.1rem);
+    font-size: clamp(2rem, 6vw, 3rem);
     line-height: 1.15;
+    margin-bottom: 12px;
     text-shadow: 0 3px 0 rgba(0,0,0,0.14);
-    margin-bottom: 10px;
   }
 
-  header.hero p.subtitle {
-    font-family: 'Patrick Hand', cursive;
-    font-size: 1.4rem;
-    opacity: 0.96;
-    max-width: 560px;
+  .hero p {
+    max-width: 580px;
     margin: 0 auto;
+    font-size: 1.05rem;
+    opacity: 0.96;
   }
 
-  /* Airmail Postcard Note */
+  /* Postcard Thank-You Intro */
   .postcard {
-    background: #FFFDF9;
-    border-radius: 18px;
-    padding: 10px;
-    margin: -34px auto 34px;
-    box-shadow: 0 14px 30px rgba(74, 48, 22, 0.12);
-    background-image: repeating-linear-gradient(
-      -45deg,
-      #E85D4A 0px,
-      #E85D4A 12px,
-      #FFFDF9 12px,
-      #FFFDF9 22px,
-      #1E8C8A 22px,
-      #1E8C8A 34px,
-      #FFFDF9 34px,
-      #FFFDF9 44px
-    );
-  }
-
-  .postcard-inner {
-    background: #FFFDF9;
-    border-radius: 11px;
+    background: var(--paper);
+    border-radius: 20px;
     padding: 26px 24px;
+    margin: -36px auto 34px;
+    box-shadow: 0 14px 30px rgba(42, 36, 30, 0.12);
+    border: 4px solid transparent;
+    background-image:
+      linear-gradient(#FFFFFF, #FFFFFF),
+      repeating-linear-gradient(45deg, #E85D4A 0, #E85D4A 12px, #FFF 12px, #FFF 24px, #2A8C82 24px, #2A8C82 36px, #FFF 36px, #FFF 48px);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    position: relative;
   }
 
   .postcard-top {
@@ -113,8 +100,7 @@
     justify-content: space-between;
     align-items: center;
     margin-bottom: 12px;
-    flex-wrap: wrap;
-    gap: 8px;
+    gap: 10px;
   }
 
   .postcard-label {
@@ -126,460 +112,884 @@
   .postmark {
     border: 2px solid var(--teal);
     color: var(--teal);
-    border-radius: 999px;
-    padding: 3px 12px;
+    border-radius: 50%;
+    width: 62px;
+    height: 62px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     font-family: 'Fredoka', sans-serif;
-    font-size: 0.78rem;
-    letter-spacing: 0.06em;
-    transform: rotate(3deg);
+    font-size: 0.65rem;
+    line-height: 1.1;
+    text-align: center;
+    transform: rotate(10deg);
+    flex-shrink: 0;
   }
 
-  .postcard-inner p {
+  .postcard p {
+    font-size: 1rem;
+    color: #3B332B;
     margin-bottom: 12px;
-    font-size: 1.02rem;
   }
 
   .signature {
     font-family: 'Patrick Hand', cursive;
-    font-size: 1.55rem;
+    font-size: 1.5rem;
     color: var(--teak-dark);
-    margin-top: 6px;
   }
 
-  /* Mini Teak Tag Interactive Preview */
-  .tag-showcase {
-    display: flex;
-    justify-content: center;
-    gap: 18px;
-    flex-wrap: wrap;
-    margin: 22px 0 8px;
-  }
-
-  .wood-tag {
-    width: 215px;
-    height: 82px;
-    background: linear-gradient(145deg, #C27B43, #9B5827);
-    border-radius: 14px;
-    border: 3px solid #784018;
-    box-shadow: 0 8px 18px rgba(110, 61, 26, 0.25), inset 0 1px 0 rgba(255,255,255,0.28);
-    display: flex;
-    align-items: center;
-    padding: 0 16px;
-    gap: 16px;
-    position: relative;
-  }
-
-  .wood-slot {
-    width: 12px;
-    height: 36px;
-    background: #FFF9EE;
-    border-radius: 6px;
-    border: 2px solid #6E3D1A;
-    box-shadow: inset 0 2px 4px rgba(0,0,0,0.25);
-    flex-shrink: 0;
-  }
-
-  .wood-text {
-    flex: 1;
-    text-align: center;
-    color: #2B1406;
-    text-shadow: 0 1px 0 rgba(255,255,255,0.25);
-  }
-
-  .wood-text .en {
-    font-family: Georgia, serif;
-    font-weight: bold;
-    font-size: 1.55rem;
-    letter-spacing: 0.02em;
-  }
-
-  .wood-text .th {
-    font-size: 1.45rem;
-    font-weight: 700;
-    line-height: 1.1;
-  }
-
-  .wood-text .bkk {
-    font-size: 0.68rem;
-    letter-spacing: 0.16em;
-    font-weight: 700;
-    margin-top: 2px;
-    opacity: 0.85;
-  }
-
-  /* Chapter Cards */
-  section.chapter {
-    background: var(--card);
-    border-radius: 22px;
-    padding: 28px 22px;
+  /* Stop Sections */
+  .stop-card {
+    background: var(--paper);
+    border-radius: 24px;
+    padding: 26px 22px 28px;
     margin-bottom: 30px;
     box-shadow: 0 10px 25px rgba(42, 36, 30, 0.07);
-    border: 2px solid #F2E6D0;
+    border: 2px solid #F3E8D4;
+  }
+
+  .stop-badge-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
   }
 
   .stop-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: var(--gold);
-    color: var(--navy);
+    background: var(--brass);
+    color: #fff;
     font-family: 'Fredoka', sans-serif;
     font-size: 0.85rem;
-    padding: 5px 14px;
+    padding: 4px 13px;
     border-radius: 999px;
-    margin-bottom: 10px;
+    letter-spacing: 0.03em;
   }
 
-  .stop-pill.teal { background: #D4F1F0; color: #115E5C; }
-  .stop-pill.coral { background: #FDE2DE; color: #A63324; }
-  .stop-pill.purple { background: #ECE4FF; color: #4B2E83; }
+  .stop-pill.coral { background: var(--coral); }
+  .stop-pill.teal { background: var(--teal); }
+  .stop-pill.navy { background: var(--navy); }
 
-  section.chapter h2 {
+  .stop-card h2 {
     font-family: 'Fredoka', sans-serif;
-    font-size: 1.65rem;
+    font-size: 1.55rem;
     color: var(--navy);
     margin-bottom: 10px;
-    line-height: 1.25;
   }
 
-  section.chapter p {
-    margin-bottom: 14px;
-    color: #3A322A;
+  .stop-card p {
+    color: #463D34;
+    margin-bottom: 16px;
   }
 
-  /* Fun Fact Stickers */
-  .sticker-row {
+  /* Interactive Teak Tag Flip Toy */
+  .tag-toy-wrap {
+    background: #FAF3E6;
+    border: 2px dashed #D6B98C;
+    border-radius: 16px;
+    padding: 16px;
+    text-align: center;
+    margin-bottom: 18px;
+  }
+
+  .teak-tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 220px;
+    height: 84px;
+    background: linear-gradient(135deg, #B56E38, #8D4E20);
+    color: #3A1D08;
+    border-radius: 14px;
+    border: 3px solid #6E3D1A;
+    box-shadow: 0 6px 14px rgba(110, 61, 26, 0.25);
+    font-family: 'Fredoka', sans-serif;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.2s ease;
+    position: relative;
+    padding-left: 18px;
+  }
+
+  .teak-tag:active { transform: scale(0.97); }
+
+  .teak-slot {
+    position: absolute;
+    left: 14px;
+    width: 10px;
+    height: 34px;
+    background: #FFF9EE;
+    border-radius: 6px;
+    border: 2px solid #592F12;
+  }
+
+  .teak-text {
+    font-size: 1.55rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-shadow: 0 1px 0 rgba(255,255,255,0.25);
+  }
+
+  .teak-sub {
+    display: block;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    margin-top: 2px;
+  }
+
+  .tap-hint {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+
+  /* Landscape Spec Sheet Cards (Rotates sideways portrait PDFs upright into landscape!) */
+  .spec-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin-top: 12px;
+  }
+
+  .spec-card {
+    background: #FFFDF8;
+    border: 2px solid #EADBC2;
+    border-radius: 16px;
+    padding: 14px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.05);
+  }
+
+  .spec-card-header {
     display: flex;
-    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
     gap: 10px;
-    margin: 14px 0 18px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
   }
 
-  .sticker {
-    background: #FFF6E0;
-    border: 2px dashed #E2A93B;
-    border-radius: 12px;
-    padding: 8px 13px;
-    font-size: 0.88rem;
-    font-weight: 600;
+  .spec-card-title {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.02rem;
     color: var(--teak-dark);
   }
 
-  /* Scrapbook Polaroid Grid */
+  .spec-open-btn {
+    background: var(--teak);
+    color: #fff;
+    text-decoration: none;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 0.82rem;
+    padding: 6px 13px;
+    border-radius: 999px;
+  }
+
+  .landscape-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 11 / 8.5;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1.5px solid #DFCDAE;
+    background: #F7F1E5;
+  }
+
+  .landscape-frame iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+  }
+
+  /* Polaroid Grid */
   .polaroid-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 20px;
-    margin-top: 18px;
+    gap: 18px;
+    margin-top: 14px;
   }
 
   .polaroid {
     background: #FFFFFF;
-    padding: 12px 12px 16px;
-    border-radius: 8px;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.10);
-    border: 1px solid #EFE6D5;
-    transition: transform 0.22s ease, box-shadow 0.22s ease;
+    padding: 11px 11px 16px;
+    border-radius: 10px;
+    border: 1.5px solid #EDE3D2;
+    box-shadow: 0 8px 18px rgba(42, 36, 30, 0.09);
+    transition: transform 0.2s ease;
   }
 
-  .polaroid:nth-child(odd) { transform: rotate(-1.3deg); }
-  .polaroid:nth-child(even) { transform: rotate(1.3deg); }
+  .polaroid:nth-child(odd) { transform: rotate(-1.1deg); }
+  .polaroid:nth-child(even) { transform: rotate(1.1deg); }
+  .polaroid:hover { transform: rotate(0deg) scale(1.01); }
 
-  .polaroid:hover {
-    transform: rotate(0deg) scale(1.02);
-    box-shadow: 0 14px 28px rgba(0,0,0,0.15);
-    z-index: 2;
-  }
-
-  .polaroid img,
-  .polaroid video {
+  .polaroid img {
     width: 100%;
-    height: 255px;
+    height: 230px;
     object-fit: cover;
-    border-radius: 4px;
-    background: #F4EFE6;
+    border-radius: 6px;
+    display: block;
+    background: #F4ECE0;
+  }
+
+  /* Video Card with First-Frame Canvas Poster & Play Overlay */
+  .video-box {
+    position: relative;
+    width: 100%;
+    height: 240px;
+    border-radius: 8px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #283848, #1A2530);
+  }
+
+  .video-box video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
     display: block;
   }
 
-  .polaroid video {
-    background: #1A1A1A;
+  .video-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(30, 45, 61, 0.85);
+    color: #F4B942;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 0.74rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+    pointer-events: none;
+    z-index: 2;
   }
 
-  .polaroid .caption {
+  .caption {
     font-family: 'Patrick Hand', cursive;
-    font-size: 1.22rem;
-    color: var(--ink);
-    text-align: center;
+    font-size: 1.15rem;
+    color: #3D332A;
     margin-top: 10px;
+    line-height: 1.25;
+    text-align: center;
+  }
+
+  /* Embedded Real Street Map Widget */
+  .map-widget {
+    background: #FFFDF8;
+    border-radius: 18px;
+    border: 2px solid #EADBC2;
+    padding: 14px;
+    margin: 16px 0 20px;
+  }
+
+  .map-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .map-header h3 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.12rem;
+    color: var(--navy);
+  }
+
+  .replay-btn {
+    background: var(--coral);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 0.85rem;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #B33B2B;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  #realMap {
+    width: 100%;
+    height: 390px;
+    border-radius: 14px;
+    border: 2px solid #EFE4CE;
+    background: #EDE8DC;
+    z-index: 1;
+  }
+
+  .traveler-wrap {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .traveler-pin {
+    width: 44px;
+    height: 44px;
+    background: #FFFFFF;
+    border: 3.5px solid #E85D4A;
+    border-radius: 50%;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.32);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+    z-index: 2;
+  }
+
+  .callout-bubble {
+    position: absolute;
+    bottom: 52px;
+    left: 50%;
+    transform: translateX(-50%) scale(0.92);
+    background: #1E2D3D;
+    color: #FFFFFF;
+    padding: 8px 12px;
+    border-radius: 12px;
+    border: 2px solid #F4B942;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.28);
+    width: max-content;
+    max-width: 245px;
+    text-align: center;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    z-index: 10;
+  }
+
+  .callout-bubble.show {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+
+  .callout-bubble::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -7px;
+    border-width: 7px;
+    border-style: solid;
+    border-color: #1E2D3D transparent transparent transparent;
+  }
+
+  .callout-title {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 0.85rem;
+    color: #F4B942;
+    line-height: 1.2;
+    margin-bottom: 2px;
+  }
+
+  .callout-sub {
+    font-size: 0.74rem;
+    color: #F7FAFC;
     line-height: 1.25;
   }
 
-  /* Blueprint Cards */
-  .spec-links {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 14px;
-    margin-top: 16px;
-  }
-
-  .spec-card {
-    background: #F7F9FC;
-    border: 2px dashed #8FAADC;
-    border-radius: 14px;
-    padding: 16px;
-    text-align: center;
-  }
-
-  .spec-card h3 {
+  .stop-badge {
+    background: rgba(255, 255, 255, 0.95);
+    color: #1E2D3D;
+    border: 1.5px solid #1E2D3D;
     font-family: 'Fredoka', sans-serif;
-    font-size: 1.05rem;
-    color: var(--navy);
-    margin-bottom: 6px;
-  }
-
-  .spec-card p {
-    font-size: 0.88rem;
-    color: var(--muted);
-    margin-bottom: 12px;
-  }
-
-  .btn {
-    display: inline-block;
-    background: var(--teal);
-    color: #fff;
-    text-decoration: none;
-    font-family: 'Fredoka', sans-serif;
-    font-size: 0.92rem;
-    padding: 9px 16px;
+    font-size: 10.5px;
+    padding: 2px 7px;
     border-radius: 999px;
-    box-shadow: 0 4px 0 #13615F;
-    transition: transform 0.12s ease;
+    white-space: nowrap;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.16);
   }
 
-  .btn:active {
-    transform: translateY(2px);
-    box-shadow: 0 2px 0 #13615F;
+  .leg-pills {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 5px;
+    margin-top: 10px;
   }
 
-  /* Work in Progress Card */
-  .wip-box {
-    background: linear-gradient(135deg, #FFF5E4, #FDE8E4);
-    border: 3px dashed var(--coral);
-    border-radius: 18px;
-    padding: 22px;
+  .leg-pill {
+    background: #F5EFE4;
+    border-radius: 10px;
+    padding: 8px 3px;
     text-align: center;
-    margin-top: 14px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: #7A6E62;
+    border: 2px solid transparent;
+    cursor: pointer;
+    line-height: 1.2;
+    -webkit-tap-highlight-color: transparent;
   }
 
-  .wip-box h3 {
+  .leg-pill.active {
+    background: #FFF6E0;
+    border-color: #E85D4A;
+    color: #1E2D3D;
+    transform: translateY(-2px);
+  }
+
+  .leg-pill span {
+    display: block;
+    font-size: 1.15rem;
+    margin-bottom: 2px;
+  }
+
+  /* Coming Soon Chatuchak Banner */
+  .coming-soon {
+    background: linear-gradient(135deg, #2A8C82, #1F6B63);
+    color: #fff;
+    border-radius: 22px;
+    padding: 26px 22px;
+    text-align: center;
+    box-shadow: 0 12px 26px rgba(42, 140, 130, 0.22);
+  }
+
+  .coming-soon h2 {
     font-family: 'Fredoka', sans-serif;
-    color: var(--coral);
-    font-size: 1.3rem;
-    margin-bottom: 6px;
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+  }
+
+  .coming-soon p {
+    max-width: 540px;
+    margin: 0 auto;
+    opacity: 0.95;
   }
 
   footer {
     text-align: center;
-    font-family: 'Patrick Hand', cursive;
-    font-size: 1.35rem;
+    margin-top: 34px;
+    font-size: 0.88rem;
     color: var(--muted);
-    margin-top: 20px;
   }
 </style>
-<script>
-  function smartImgFallback(img, candidates) {
-    const step = parseInt(img.dataset.step || '0', 10);
-    if (step < candidates.length) {
-      img.dataset.step = step + 1;
-      img.src = encodeURI(candidates[step]);
-    }
-  }
-</script>
 </head>
 <body>
 
 <header class="hero">
-  <div class="wrap">
-    <div class="stamp-badge">✈️ Bangkok • 2026 Souvenir Log</div>
-    <h1>This Keychain Has a Story!</h1>
-    <p class="subtitle">How one thank-you idea turned into a cross-town Bangkok treasure hunt</p>
-  </div>
+  <div class="passport-stamp">✈️ Bangkok, Thailand • 2026</div>
+  <h1>The Making of Your Custom Thai Teak Keychain!</h1>
+  <p>From an AI sketch in our Ari condo to Bang Pho Wood Street, Chinatown's alleys, and Chatuchak Market.</p>
 </header>
 
-<div class="wrap">
+<div class="container">
 
-  <!-- Postcard Intro -->
-  <div class="postcard">
-    <div class="postcard-inner">
-      <div class="postcard-top">
-        <span class="postcard-label">💌 A Little Note From Bangkok</span>
-        <span class="postmark">MAI SAK • THAI TEAK</span>
-      </div>
-      <p>While we're off exploring Thailand, we never have to worry about things back home—all thanks to amazing neighbors and friends like you who keep an eye on our place and lend a helping hand whenever we're away.</p>
-      <p>We wanted to bring back something small, useful, and made just for you. So we teamed up with AI, hopped on Bangkok's trains, wandered down historic woodworker alleys, and hunted through Chinatown markets to build <strong>22 one-of-a-kind Thai teak keychains</strong> from scratch!</p>
+  <!-- Personal Postcard Intro -->
+  <section class="postcard">
+    <div class="postcard-top">
+      <div class="postcard-label">💌 A Little Thank-You From Bangkok</div>
+      <div class="postmark">BKK<br>★ 2026 ★<br>THAILAND</div>
+    </div>
+    <p>
+      While Dana and I have been enjoying our time in Thailand, we wanted to bring back a small, one-of-a-kind thank-you gift for the wonderful neighbors and friends back home who keep an eye on our place and help out while we're away.
+    </p>
+    <p>
+      Instead of picking up a generic souvenir, we decided to get each friend's name translated into Thai and custom-engraved onto genuine Thai teak—turning it into a mini treasure hunt across Bangkok!
+    </p>
+    <div class="signature">With gratitude, Dave &amp; Dana</div>
+  </section>
 
-      <div class="tag-showcase">
-        <div class="wood-tag">
-          <div class="wood-slot"></div>
-          <div class="wood-text">
-            <div class="en">Dave</div>
-            <div style="font-size:0.7rem; opacity:0.8;">FRONT • GEORGIA BOLD</div>
-          </div>
+  <!-- STOP 1: GEMINI DESIGN LAB -->
+  <section class="stop-card">
+    <div class="stop-badge-row">
+      <span class="stop-pill">Stop 1 • Ari Condo Design Lab</span>
+    </div>
+    <h2>🤖 Designing the Blueprint with Gemini</h2>
+    <p>
+      Before heading out to find a woodworker, we teamed up with Gemini to get every millimeter right—choosing a pocket-friendly <strong>62 × 24 × 4.5 mm</strong> solid Thai teak tag with rounded corners, your English name on the front, and your phonetic Thai name plus <strong>BKK • 2026</strong> on the back.
+    </p>
+
+    <!-- Tap-to-Flip Wood Tag Preview -->
+    <div class="tag-toy-wrap">
+      <div class="teak-tag" id="teakToy" onclick="flipTeakTag()">
+        <div class="teak-slot"></div>
+        <div id="teakFace">
+          <span class="teak-text">Dave</span>
         </div>
-        <div class="wood-tag">
-          <div class="wood-slot"></div>
-          <div class="wood-text">
-            <div class="th">เดฟ</div>
-            <div class="bkk">BKK • 2026</div>
-          </div>
+      </div>
+      <div class="tap-hint">👆 Tap the wood tag to flip between Front (English) &amp; Back (Thai)!</div>
+    </div>
+
+    <!-- Landscape Spec Sheet Viewers -->
+    <div class="spec-grid">
+      <div class="spec-card">
+        <div class="spec-card-header">
+          <span class="spec-card-title">📐 Woodworker Engraving Blueprint</span>
+          <a class="spec-open-btn" href="Geminispec%20for%20woodshop.pdf.pdf" target="_blank">Open Full PDF ↗</a>
+        </div>
+        <div class="landscape-frame">
+          <iframe src="Geminispec%20for%20woodshop.pdf.pdf#view=FitH" title="Woodshop Specification PDF"></iframe>
         </div>
       </div>
 
-      <div class="signature">— With gratitude, Dave &amp; Dana</div>
-    </div>
-  </div>
-
-  <!-- Stop 1: AI Design Studio -->
-  <section class="chapter">
-    <span class="stop-pill">🤖 Stop 1 • Our Condo in Ari</span>
-    <h2>Designing the Blueprint with Gemini</h2>
-    <p>Before stepping foot into a woodshop, we sat down at our condo in Ari and used <strong>Gemini</strong> as our personal industrial designer. We wanted every keychain to feel balanced, pocket-friendly, and distinctly Thai—featuring your name in English on the front and phonetically translated into Thai script above a <strong>"BKK • 2026"</strong> stamp on the back.</p>
-
-    <div class="sticker-row">
-      <div class="sticker">🪵 Solid Thai Teak (Mai Sak)</div>
-      <div class="sticker">📏 62.0 × 24.0 × 4.5 mm</div>
-      <div class="sticker">✨ 400-Grit Smooth Edges</div>
-      <div class="sticker">🪢 Double Snake-Knot Spec</div>
-    </div>
-
-    <p>Gemini even generated bilingual English-and-Thai engineering diagrams so local craftsmen could read exact millimeter tolerances right off our phone screen:</p>
-
-    <div class="spec-links">
       <div class="spec-card">
-        <h3>📐 Woodshop Spec Sheet</h3>
-        <p>Exact dimensions, laser-burn depths &amp; slot sanding notes in English &amp; Thai.</p>
-        <a class="btn" href="Geminispec%20for%20woodshop.pdf.pdf" target="_blank">View Woodshop Spec (PDF)</a>
-      </div>
-      <div class="spec-card">
-        <h3>🪢 Cord &amp; Brass Ring Spec</h3>
-        <p>Step-by-step saddle-stitch &amp; ultra-tight snake knot assembly guide.</p>
-        <a class="btn" href="Gemini%20spec%20for%20attaching%20split%20ring.pdf" target="_blank">View Knotting Spec (PDF)</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Stop 2: Bang Pho Wood Street -->
-  <section class="chapter">
-    <span class="stop-pill teal">🚆 Stop 2 • Bang Pho Woodworking District</span>
-    <h2>Trains, Teak &amp; A Shy Master Craftsman</h2>
-    <p>Armed with our digital blueprints, we rode the BTS Skytrain and MRT Blue Line across Bangkok to <strong>Bang Pho</strong>—a lively historic neighborhood where generations of woodworkers line the streets with fragrant stacks of lumber, carved doors, and custom timber workshops.</p>
-
-    <div class="polaroid-grid">
-      <div class="polaroid">
-        <img src="Dana%20ready%20for%20trip%20to%20BangPho.jpeg" onerror="smartImgFallback(this, ['Dana ready for trip to BangPho.jpg'])" alt="Dana ready for the MRT trip to Bang Pho">
-        <div class="caption">Dana ready for our BTS + MRT mission to Bang Pho!</div>
-      </div>
-      <div class="polaroid">
-        <img src="The%20subway%20rout%20to%20Bang%20Pho.jpeg" onerror="smartImgFallback(this, ['The subway rout to Bang Pho.jpg'])" alt="Bangkok MRT subway route map">
-        <div class="caption">Following the MRT Blue Line across town</div>
-      </div>
-      <div class="polaroid">
-        <video controls playsinline preload="metadata">
-          <source src="MRT%20to%20Bang%20Pho%20Woodshop.MOV" type="video/mp4">
-          <source src="MRT%20to%20Bang%20Pho%20Woodshop.MOV" type="video/quicktime">
-        </video>
-        <div class="caption">Hopping aboard the Bangkok MRT train</div>
-      </div>
-      <div class="polaroid">
-        <img src="Bang%20Pho%20Subway%20stop.jpeg" onerror="smartImgFallback(this, ['Bang Pho Subway stop.jpg'])" alt="Arriving at Bang Pho MRT station">
-        <div class="caption">Arrived at Bang Pho Station!</div>
-      </div>
-      <div class="polaroid">
-        <img src="Entrance%20to%20BangPho%20wood%20working%20district.jpeg" onerror="smartImgFallback(this, ['Entrance to BangPho woodworking district.jpeg', 'Entrance to Bang Pho wood working district.jpeg', 'IMG_6642.jpeg'])" alt="Temple archway entrance to Bang Pho woodworking district">
-        <div class="caption">Stepping into Bangkok's famous Wood Street</div>
-      </div>
-      <div class="polaroid">
-        <img src="IMG_6642.jpeg" onerror="smartImgFallback(this, ['IMG_6642.jpg'])" alt="Entrance street view of Bang Pho woodworking district">
-        <div class="caption">Welcome to Bang Pho Wood Street!</div>
-      </div>
-      <div class="polaroid">
-        <video controls playsinline preload="metadata">
-          <source src="Ex%20of%20Bang%20Pho%20Wood%20Shop.MOV" type="video/mp4">
-          <source src="Ex%20of%20Bang%20Pho%20Wood%20Shop.MOV" type="video/quicktime">
-        </video>
-        <div class="caption">Stacks of lumber &amp; carved doors along Bang Pho</div>
-      </div>
-      <div class="polaroid">
-        <img src="Shop%20that%20did%20wood%20key%20fob.jpeg" onerror="smartImgFallback(this, ['IMG_6646.jpeg', 'IMG_6646 2.jpeg'])" alt="Inside the Bang Pho woodshop">
-        <div class="caption">Inside the workshop that brought our fobs to life</div>
-      </div>
-      <div class="polaroid">
-        <img src="Shy%20woodShop%20owner.jpg" onerror="smartImgFallback(this, ['Shy woodShop owner.jpeg'])" alt="Shy woodshop owner working in the shop">
-        <div class="caption">Our shy woodshop craftsman hard at work!</div>
-      </div>
-    </div>
-
-    <h2 style="font-size:1.35rem; margin-top:26px;">💬 Designing Together Over LINE</h2>
-    <p>In Thailand, almost all business happens on the <strong>LINE app</strong>. Over a few days of trading messages, layout proofs, and test burns, our woodworker nailed every single name and micro-stamp:</p>
-
-    <div class="polaroid-grid">
-      <div class="polaroid">
-        <img src="LINE%20shop%20early%20communication%20.PNG" onerror="smartImgFallback(this, ['LINE shop early communication.PNG'])" alt="Early LINE messages with the woodshop">
-        <div class="caption">Kicking things off &amp; sharing our specs on LINE</div>
-      </div>
-      <div class="polaroid">
-        <img src="LINE%20SHOP%20SENDING%20ENGRAVING%20LAYOUT.PNG" onerror="smartImgFallback(this, ['LINE SHOP SENDING ENGRAVING LAYOUT.png'])" alt="LINE message showing engraving layout proof">
-        <div class="caption">The shop sends back the engraving layout proof</div>
-      </div>
-      <div class="polaroid">
-        <img src="LINE%20discussing%20first%20proof.PNG" onerror="smartImgFallback(this, ['LINE discussing first proof.png'])" alt="First finished teak prototype photo on LINE">
-        <div class="caption">First real teak prototype off the machine—approved!</div>
-      </div>
-      <div class="polaroid">
-        <video controls playsinline preload="metadata">
-          <source src="MRT%20back%20home%20from%20Bang%20Pho.MOV" type="video/mp4">
-          <source src="MRT%20back%20home%20from%20Bang%20Pho.MOV" type="video/quicktime">
-        </video>
-        <div class="caption">Heading back home on the MRT with 22 engraved fobs!</div>
+        <div class="spec-card-header">
+          <span class="spec-card-title">🪢 Cord &amp; Split-Ring Attachment Spec</span>
+          <a class="spec-open-btn" href="Gemini%20spec%20for%20attaching%20split%20ring.pdf" target="_blank">Open Full PDF ↗</a>
+        </div>
+        <div class="landscape-frame">
+          <iframe src="Gemini%20spec%20for%20attaching%20split%20ring.pdf#view=FitH" title="Attachment Specification PDF"></iframe>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Stop 3: Chinatown -->
-  <section class="chapter">
-    <span class="stop-pill coral">🏮 Stop 3 • Chinatown (Sampeng Lane)</span>
-    <h2>Treasure Hunting for Rings &amp; Thai Cord</h2>
-    <p>With 22 freshly engraved teak fobs in hand, our next quest took us into the lively, maze-like alleys of <strong>Bangkok's Chinatown</strong>. Weaving past wholesale stalls and buzzing market carts, we tracked down heavy-duty split rings and spools of authentic Thai-made <strong>Pigeon Brand braided cord</strong>.</p>
+  <!-- STOP 2: BANG PHO WOOD STREET -->
+  <section class="stop-card">
+    <div class="stop-badge-row">
+      <span class="stop-pill coral">Stop 2 • Bang Pho Woodworking District</span>
+    </div>
+    <h2>🪵 Trains, Tuk-Tuks &amp; Bang Pho Wood Street</h2>
+    <p>
+      With our bilingual specs ready, we hopped on the condo tuk-tuk, rode the BTS Skytrain north, transferred to the MRT subway, and strolled down Bangkok's famous <strong>Bang Pho Wood Street</strong>—where family-run timber shops carve everything from giant temple doors to tiny custom keychains!
+    </p>
+
+    <!-- Embedded Live Animated Street Map -->
+    <div class="map-widget">
+      <div class="map-header">
+        <h3>🗺️ Our Door-to-Shop Route: Ari → Bang Pho</h3>
+        <button type="button" class="replay-btn" id="replayBtn">↻ Replay Trip</button>
+      </div>
+      <div id="realMap"></div>
+      <div class="leg-pills">
+        <button type="button" class="leg-pill active" data-leg="0"><span>🛺</span>1. Tuk-Tuk</button>
+        <button type="button" class="leg-pill" data-leg="1"><span>🚆</span>2. BTS Train</button>
+        <button type="button" class="leg-pill" data-leg="2"><span>🚶</span>3. Transfer</button>
+        <button type="button" class="leg-pill" data-leg="3"><span>🚇</span>4. MRT Subway</button>
+        <button type="button" class="leg-pill" data-leg="4"><span>🚶</span>5. Walk to Woodshop</button>
+      </div>
+    </div>
 
     <div class="polaroid-grid">
       <div class="polaroid">
-        <img src="Isupplies%20ready%20to%20assemble.jpeg" onerror="smartImgFallback(this, ['IMG_6803.jpeg'])" alt="Engraved teak fobs, split rings, and Pigeon Brand Thai cord">
-        <div class="caption">The Chinatown haul: split rings, Thai cord &amp; engraved teak!</div>
+        <img src="Dana%20ready%20for%20trip%20to%20BangPho.jpeg" alt="Dana ready for the trip to Bang Pho">
+        <div class="caption">Dana ready for our train trek across Bangkok!</div>
       </div>
+
       <div class="polaroid">
-        <img src="IMG_6804.jpeg" onerror="smartImgFallback(this, ['IMG_6804.jpg'])" alt="Close up of engraved teak key fob and hardware kit">
-        <div class="caption">Test-fitting the hardware &amp; cord before knotting</div>
+        <img src="Bang%20Pho%20Subway%20stop.jpeg" alt="Bang Pho MRT Subway Stop">
+        <div class="caption">Arriving at Bang Pho MRT Station (BL09).</div>
+      </div>
+
+      <div class="polaroid">
+        <div class="video-box">
+          <span class="video-badge">🎬 Tap Play • MRT Ride</span>
+          <video class="snap-video" controls playsinline preload="metadata" poster="Bang%20Pho%20Subway%20stop.jpeg">
+            <source src="MRT%20to%20Bang%20Pho%20Woodshop.MOV#t=0.5" type="video/mp4">
+            <source src="MRT%20to%20Bang%20Pho%20Woodshop.MOV#t=0.5" type="video/quicktime">
+          </video>
+        </div>
+        <div class="caption">Riding the Bangkok MRT toward Wood Street.</div>
+      </div>
+
+      <div class="polaroid">
+        <div class="video-box">
+          <span class="video-badge">🎬 Tap Play • Inside Woodshop</span>
+          <video class="snap-video" controls playsinline preload="metadata" poster="Shop%20that%20did%20wood%20key%20fob.jpeg">
+            <source src="Ex%20of%20Bang%20Pho%20Wood%20Shop.MOV#t=0.5" type="video/mp4">
+            <source src="Ex%20of%20Bang%20Pho%20Wood%20Shop.MOV#t=0.5" type="video/quicktime">
+          </video>
+        </div>
+        <div class="caption">Inside the Bang Pho woodshop surrounded by carved Thai teak!</div>
+      </div>
+
+      <div class="polaroid">
+        <img src="Shop%20that%20did%20wood%20key%20fob.jpeg" alt="Baanincome Woodshop storefront">
+        <div class="caption">Baanincome—the shop that brought our specs to life.</div>
+      </div>
+
+      <div class="polaroid">
+        <img src="Shy%20woodShop%20owner.jpg" alt="Woodshop craftsperson">
+        <div class="caption">Our friendly woodshop maker (a little camera-shy!).</div>
+      </div>
+
+      <div class="polaroid">
+        <img src="LINE%20shop%20early%20communication%20.PNG" alt="Early LINE chat with woodshop">
+        <div class="caption">Coordinating wood thickness &amp; slot measurements on LINE.</div>
+      </div>
+
+      <div class="polaroid">
+        <img src="LINE%20SHOP%20SENDING%20ENGRAVING%20LAYOUT.PNG" alt="LINE engraving proof">
+        <div class="caption">The shop sends back our 22-name engraving proof!</div>
+      </div>
+
+      <div class="polaroid">
+        <img src="LINE%20discussing%20first%20proof.PNG" alt="First finished Dave prototype">
+        <div class="caption">First finished prototype off the laser: "Dave / เดฟ"!</div>
       </div>
     </div>
   </section>
 
-  <!-- Stop 4: Chatuchak Market (In Progress) -->
-  <section class="chapter">
-    <span class="stop-pill purple">🧶 Stop 4 • Chatuchak Weekend Market</span>
-    <h2>Custom Knotting in Progress!</h2>
-    <p>To tie the split rings onto the wood fobs so they lie completely flat in your pocket, we teamed up with a skilled cord artisan at <strong>Chatuchak Market</strong>—hand-stitching the base and tying ultra-tight double snake knots from our Gemini diagram.</p>
-
-    <div class="wip-box">
-      <h3>🚧 Final Assembly Underway in Bangkok!</h3>
-      <p style="margin-bottom:0;">Our Chatuchak cord craftsman is putting the finishing touches on the knots right now. Check back soon—or scan this same QR tag again—once we upload photos and video of the finished batch!</p>
+  <!-- STOP 3: CHINATOWN SUPPLIES -->
+  <section class="stop-card">
+    <div class="stop-badge-row">
+      <span class="stop-pill navy">Stop 3 • Sampeng Lane, Chinatown</span>
     </div>
+    <h2>🏮 Hunting Down Cord &amp; Split Rings in Chinatown</h2>
+    <p>
+      Once the engraved teak fobs were in hand, we headed into the bustling wholesale alleys of Bangkok's Chinatown to track down heavy-duty split rings and genuine Thai-made braided cord that would hold up for years.
+    </p>
+
+    <div class="polaroid-grid">
+      <div class="polaroid">
+        <img src="Isupplies%20ready%20to%20assemble.jpeg" alt="Engraved wood fob, split rings, and Pigeon Brand cord">
+        <div class="caption">The Chinatown haul: dark metal split rings &amp; Thai "Pigeon Brand" cord next to an engraved fob!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STOP 4: CHATUCHAK MARKET (IN PROGRESS) -->
+  <section class="coming-soon">
+    <div class="stop-badge-row" style="justify-content:center; margin-bottom:10px;">
+      <span class="stop-pill">Stop 4 • Chatuchak Weekend Market (In Progress!)</span>
+    </div>
+    <h2>🪢 Next Up: Hand-Knotting at Chatuchak Market</h2>
+    <p>
+      Right now we're working with a skilled cord artisan at <strong>Chatuchak Market</strong> to stitch the base and tie a custom Gemini-designed snake knot so every split ring lies completely flat against the wood. Check back soon for photos and video of the final assembly!
+    </p>
   </section>
 
   <footer>
-    Handcrafted across Bangkok with ❤️ • Dave &amp; Dana • 2026
+    Made with love in Bangkok by Dave &amp; Dana • 2026
   </footer>
 
 </div>
+
+<script>
+  // Automatically capture a crisp video frame onto a canvas poster if browser supports it
+  document.querySelectorAll('video.snap-video').forEach(vid => {
+    vid.addEventListener('loadeddata', function() {
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = vid.videoWidth || 480;
+        canvas.height = vid.videoHeight || 640;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(vid, 0, 0, canvas.width, canvas.height);
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+        if (dataUrl && dataUrl.length > 500) {
+          vid.setAttribute('poster', dataUrl);
+        }
+      } catch (e) {}
+    });
+  });
+
+  // Interactive Flip Wood Tag
+  let showingFront = true;
+  function flipTeakTag() {
+    showingFront = !showingFront;
+    const face = document.getElementById('teakFace');
+    if (showingFront) {
+      face.innerHTML = '<span class="teak-text">Dave</span>';
+    } else {
+      face.innerHTML = '<span class="teak-text">เดฟ</span><span class="teak-sub">BKK • 2026</span>';
+    }
+  }
+
+  // Embedded Real Street Map Animation
+  const stops = {
+    areeCondo: [13.7808, 100.5434],
+    btsAri: [13.7796, 100.5446],
+    btsSaphanKhrai: [13.7936, 100.5499],
+    btsMoChit: [13.8025, 100.5538],
+    mrtChatuchak: [13.8027, 100.5531],
+    mrtKamphaeng: [13.7989, 100.5477],
+    mrtBangSue: [13.8030, 100.5393],
+    mrtTaoPoon: [13.8062, 100.5308],
+    mrtBangPho: [13.8066, 100.5218],
+    woodStreetTurn: [13.8095, 100.5222],
+    baanincome: [13.8118, 100.5226]
+  };
+
+  const legs = [
+    {
+      icon: "🛺",
+      popupTitle: "1. Condo Tuk-Tuk",
+      popupSub: "Leaving The Aree Condo → BTS Ari",
+      color: "#F6AD55",
+      dash: "6, 6",
+      duration: 3800,
+      coords: [stops.areeCondo, [13.7801, 100.5443], stops.btsAri]
+    },
+    {
+      icon: "🚆",
+      popupTitle: "2. Hopping on BTS Skytrain",
+      popupSub: "Riding elevated north to Mo Chit",
+      color: "#38A169",
+      dash: null,
+      duration: 4400,
+      coords: [stops.btsAri, stops.btsSaphanKhrai, stops.btsMoChit]
+    },
+    {
+      icon: "🚶",
+      popupTitle: "3. Transfer at Mo Chit",
+      popupSub: "Walking down stairs to MRT subway",
+      color: "#718096",
+      dash: "5, 5",
+      duration: 2800,
+      coords: [stops.btsMoChit, stops.mrtChatuchak]
+    },
+    {
+      icon: "🚇",
+      popupTitle: "4. MRT Blue Line Subway",
+      popupSub: "Underground to Bang Pho (BL09)",
+      color: "#3182CE",
+      dash: null,
+      duration: 5000,
+      coords: [stops.mrtChatuchak, stops.mrtKamphaeng, stops.mrtBangSue, stops.mrtTaoPoon, stops.mrtBangPho]
+    },
+    {
+      icon: "🚶",
+      popupTitle: "5. Walk to Woodshop",
+      popupSub: "Strolling Wood Street to Baanincome!",
+      color: "#E85D4A",
+      dash: "6, 6",
+      duration: 3800,
+      coords: [stops.mrtBangPho, stops.woodStreetTurn, stops.baanincome]
+    }
+  ];
+
+  const allRoutePoints = [
+    stops.areeCondo,
+    stops.btsAri,
+    stops.btsMoChit,
+    stops.mrtBangPho,
+    stops.baanincome
+  ];
+
+  const map = L.map('realMap', { zoomControl: true });
+  map.fitBounds(allRoutePoints, { padding: [55, 45] });
+
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+    attribution: 'Tiles &copy; Esri &mdash; Source: Esri, HERE, Garmin, OpenStreetMap contributors',
+    maxZoom: 19,
+    detectRetina: true
+  }).addTo(map);
+
+  legs.forEach(leg => {
+    L.polyline(leg.coords, {
+      color: leg.color,
+      weight: 5,
+      opacity: 0.9,
+      dashArray: leg.dash
+    }).addTo(map);
+  });
+
+  const keyStops = [
+    { pos: stops.areeCondo, label: "🏠 The Aree Condo", dir: "bottom", offset: [0, 8] },
+    { pos: stops.btsMoChit, label: "🔄 Mo Chit / Chatuchak", dir: "right", offset: [8, 0] },
+    { pos: stops.baanincome, label: "🪵 Baanincome Woodshop", dir: "top", offset: [0, -8] }
+  ];
+
+  keyStops.forEach(s => {
+    L.circleMarker(s.pos, {
+      radius: 6,
+      fillColor: "#FFFFFF",
+      color: "#1E2D3D",
+      weight: 3,
+      fillOpacity: 1
+    }).addTo(map).bindTooltip(s.label, {
+      permanent: true,
+      direction: s.dir,
+      offset: s.offset,
+      className: "stop-badge"
+    });
+  });
+
+  function createTravelerIcon(emoji, title, sub, showBubble) {
+    return L.divIcon({
+      className: "",
+      html: `
+        <div class="traveler-wrap">
+          <div class="callout-bubble ${showBubble ? 'show' : ''}">
+            <div class="callout-title">${title}</div>
+            <div class="callout-sub">${sub}</div>
+          </div>
+          <div class="traveler-pin">${emoji}</div>
+        </div>
+      `,
+      iconSize: [44, 44],
+      iconAnchor: [22, 22]
+    });
+  }
+
+  const travelerMarker = L.marker(stops.areeCondo, {
+    icon: createTravelerIcon("🛺", legs[0].popupTitle, legs[0].popupSub, true),
+    zIndexOffset: 1000
+  }).addTo(map);
+
+  let animTimer = null;
+  let pauseTimeout = null;
+
+  function highlightPill(legIndex) {
+    document.querySelectorAll('.leg-pill').forEach((btn, idx) => {
+      btn.classList.toggle('active', idx === legIndex);
+    });
+  }
+
+  function interpolateCoords(coords, t) {
+    const segs = coords.length - 1;
+    const scaled = t * segs;
+    const idx = Math.min(Math.floor(scaled), segs - 1);
+    const localT = scaled - idx;
+    const lat = coords[idx][0] + (coords[idx + 1][0] - coords[idx][0]) * localT;
+    const lng = coords[idx][1] + (coords[idx + 1][1] - coords[idx][1]) * localT;
+    return [lat, lng];
+  }
+
+  function runLeg(legIndex) {
+    if (legIndex >= legs.length) {
+      travelerMarker.setLatLng(stops.baanincome);
+      travelerMarker.setIcon(
+        createTravelerIcon("🪵", "Arrived at Baanincome!", "Specs handed off for 22 teak keychains!", true)
+      );
+      return;
+    }
+
+    highlightPill(legIndex);
+    const leg = legs[legIndex];
+    const startPt = leg.coords[0];
+    travelerMarker.setLatLng(startPt);
+    travelerMarker.setIcon(createTravelerIcon(leg.icon, leg.popupTitle, leg.popupSub, true));
+
+    pauseTimeout = setTimeout(() => {
+      const startTime = performance.now();
+
+      function tick(now) {
+        const progress = Math.min((now - startTime) / leg.duration, 1);
+        const pos = interpolateCoords(leg.coords, progress);
+        travelerMarker.setLatLng(pos);
+
+        if (progress < 1) {
+          animTimer = requestAnimationFrame(tick);
+        } else {
+          runLeg(legIndex + 1);
+        }
+      }
+
+      animTimer = requestAnimationFrame(tick);
+    }, 1500);
+  }
+
+  function startJourney(fromIndex = 0) {
+    if (animTimer) cancelAnimationFrame(animTimer);
+    if (pauseTimeout) clearTimeout(pauseTimeout);
+    map.fitBounds(allRoutePoints, { padding: [55, 45] });
+    runLeg(fromIndex);
+  }
+
+  document.getElementById('replayBtn').addEventListener('click', () => startJourney(0));
+
+  document.querySelectorAll('.leg-pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const idx = parseInt(btn.getAttribute('data-leg'), 10);
+      startJourney(idx);
+    });
+  });
+
+  setTimeout(() => startJourney(0), 600);
+</script>
 
 </body>
 </html>
